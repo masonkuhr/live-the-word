@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Who in the Bible walked through what you're walking through? · Live the Word</title>
-<meta name="description" content="A free biblical clarity guide. 12 honest questions, 3 minutes. Find the person in Scripture who walked through a season like yours, what God did, and 3 biblical steps for this week.">
-<meta property="og:title" content="Who in the Bible walked through what you're walking through?">
-<meta property="og:description" content="Free biblical clarity guide · 12 questions, 3 minutes">
+<title>Biblical Season Navigator: what season are you in with God? · Live the Word</title>
+<meta name="description" content="The free Biblical Season Navigator, for clarity and breakthrough. In 3 minutes: the person in Scripture who walked through your season, what God did, and 3 biblical steps for this week.">
+<meta property="og:title" content="What season are you in with God? · Biblical Season Navigator">
+<meta property="og:description" content="Free · for clarity and breakthrough · 3 minutes">
 <meta property="og:url" content="https://livethewordapp.com/quiz">
 <meta property="og:image" content="https://livethewordapp.com/icon-512.png">
 <meta name="theme-color" content="#f6f0e4">
@@ -86,17 +86,17 @@
   <!-- START -->
   <section class="screen on center" id="s-start">
     <div style="display:flex; justify-content:center"><img class="float" src="/get/dove.png" alt="" style="width:120px"></div>
-    <div class="pill rise">Free biblical clarity guide</div>
-    <h1 class="serif rise">Who in the Bible walked through what you're walking through?</h1>
-    <div class="rot" aria-hidden="true"><span id="rot" class="serif">through anxiety</span></div>
-    <p class="muted tc">12 honest questions, 3 minutes. Find the person in Scripture who walked through a season like yours, what God did, and 3 biblical steps for this week.</p>
+    <div class="pill rise">Biblical Season Navigator</div>
+    <h1 class="serif rise">What season are you in with God?</h1>
+    <div class="rot" aria-hidden="true"><span id="rot" class="serif">From anxiety toward peace</span></div>
+    <p class="muted tc">Free, for clarity and breakthrough. In 3 minutes, see the person in Scripture who walked through a season like yours, what God did, and 3 biblical steps for this week.</p>
     <div class="card shine">
-      <div class="label">Your guide will show</div>
-      <div style="font-size:14.5px">✦ A person in Scripture who walked through a season like yours</div>
+      <div class="label">Your Season Navigator shows</div>
+      <div style="font-size:14.5px">✦ The season you're in, and the person in Scripture who walked through it</div>
       <div style="font-size:14.5px">✦ What God did for them</div>
       <div style="font-size:14.5px">✦ 3 biblical steps for this week, a verse and a prayer</div>
     </div>
-    <button class="btn pulse" id="begin">Get my clarity guide</button>
+    <button class="btn pulse" id="begin" style="font-size:16px; padding:10px 18px; line-height:1.25">Understand my season and how to navigate it</button>
     <p class="soft tc">Free · 3 minutes · Private</p>
   </section>
 
@@ -129,7 +129,7 @@
   <section class="screen center rise" id="s-email">
     <div class="bar"><i style="width:100%"></i></div>
     <div style="display:flex; justify-content:center"><img class="float" src="/get/dove.png" alt="" style="width:96px"></div>
-    <h2 class="serif tc" style="font-size:30px">Your clarity guide is ready</h2>
+    <h2 class="serif tc" style="font-size:30px">Your Season Navigator is ready</h2>
     <p class="muted tc">Enter your email to see it now and save it to your free Live the Word account.</p>
     <label for="email" style="font-size:14px; font-weight:600">Email</label>
     <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" style="margin-top:-8px">
@@ -159,7 +159,7 @@
     <div class="card" id="r-ins-card"><div class="label">What your answers show</div><div class="ins" id="r-ins"></div></div>
     <div class="card"><div class="label">Their story</div><p id="r-story"></p></div>
     <div class="card"><div class="label">What God did</div><p id="r-god"></p></div>
-    <div class="card"><div class="label">3 biblical steps for this season</div><ol class="steps" id="r-steps"></ol></div>
+    <div class="card"><div class="label" id="r-steps-label">3 biblical steps for this season</div><ol class="steps" id="r-steps"></ol></div>
     <div class="card"><div class="label">Pray this today</div><p class="serif verse" id="r-pray" style="font-size:17px"></p></div>
     <div class="card"><div class="label">What helps you most</div><p id="r-help"></p></div>
     <div class="card"><div class="label">Walk it with</div><p id="r-walk"></p></div>
@@ -443,6 +443,8 @@ function reveal() {
   $("r-ins-card").classList.toggle("hidden", !ins.length);
   $("r-story").innerHTML = esc(s.story[0]) + ' <span class="ref">' + esc(s.story[1]) + "</span>";
   $("r-god").innerHTML = esc(s.god[0]) + ' <span class="ref">' + esc(s.god[1]) + "</span>";
+  var TOWARD = { peace: "peace", identity: "knowing who you are", freedom: "freedom", share: "sharing your faith", foundations: "knowing Jesus", grow: "bearing more fruit" };
+  $("r-steps-label").textContent = "3 biblical steps toward " + (TOWARD[answers[0]] || "peace");
   $("r-steps").innerHTML = s.steps.map(function (x) { return "<li>" + esc(x[0]) + (x[1] ? " <small>" + esc(x[1]) + "</small>" : "") + "</li>"; }).join("");
   $("r-pray").textContent = s.pray;
   $("r-help").textContent = HELP[answers[11]] || HELP.where;
@@ -477,7 +479,7 @@ $("share").onclick = function () {
 };
 
 // Rotating line on the first screen
-var ROT = ["through anxiety", "through doubting who you are", "through what keeps pulling you back", "through wanting to share your faith", "through a season of growth"], ri = 0;
+var ROT = ["From anxiety toward peace", "From shame toward freedom", "From doubt toward knowing who you are", "From stuck toward your next step", "From silent toward sharing your faith", "From busy toward bearing more fruit"], ri = 0;
 if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) setInterval(function () { if ($("s-start").classList.contains("on")) { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; } }, 2600);
 
 // Country of this connection (two letters only, from Cloudflare), to show the free ending in free nations.
