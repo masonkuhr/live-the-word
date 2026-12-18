@@ -353,12 +353,20 @@ $("save").onclick = function () {
   var row = { funnel: "clarity", email: email, season: answers[0], marketing_opt_in: $("mkt").checked, story_consent: keepStory, story: keepStory ? answers[9].join(",") : null, country: country, lang: "en",
     answers: { carrying: answers[0], mind: answers[1], emotions: answers[2], will: answers[3], recharge: answers[4], lights_up: answers[5], come_to_you_for: answers[6], walk: answers[7], came_to_faith: answers[8], walking_with: answers[10], in_the_way: answers[11] } };
   $("save").disabled = true; reveal(null);
-  Promise.all([
-    post("/rest/v1/quiz_results", row).then(function () { return true; }, function () { return false; }),
-    post("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://livethewordapp.com/"), { email: email, create_user: true }).then(function () { return true; }, function () { return false; })
-  ]).then(function (ok) {
+  // Save through the quiz-guide server function (also emails the guide and adds opt-ins to Brevo).
+  // If that function isn't set up yet, save straight to the table instead.
+  var viaFn = fetch(SUPABASE_URL + "/functions/v1/quiz-guide", { method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({}, row, { story: keepStory ? answers[9] : null })) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(function () { return post("/rest/v1/quiz_results", row).then(function () { return { saved: true }; }, function () { return { saved: false }; }); });
+  var code = post("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://livethewordapp.com/"), { email: email, create_user: true }).then(function () { return true; }, function () { return false; });
+  Promise.all([viaFn, code]).then(function (res) {
     $("save").disabled = false;
-    var msg = ok[0] && ok[1] ? "Saved to your free account. Check " + email + " for a code to sign in to the app." : ok[0] ? "Your guide is saved. Sign in to the app with " + email + " to find it." : "We couldn't save it just now, but your guide is below.";
+    var f = res[0] || {}, coded = res[1], msg;
+    if (f.limited) msg = "You've already saved a guide with " + email + " today. Yours is below.";
+    else if (f.saved && f.emailed) msg = "Saved to your free account, and a copy is on its way to " + email + "." + (coded ? " We also sent a code to sign in to the app." : "");
+    else if (f.saved) msg = "Saved to your free account." + (coded ? " Check " + email + " for a code to sign in to the app." : " Sign in to the app with " + email + " to find it.");
+    else msg = "We couldn't save it just now, but your guide is below.";
     $("r-saved").textContent = msg; $("r-saved").classList.remove("hidden");
   });
 };
