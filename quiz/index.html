@@ -49,6 +49,7 @@
   .label { font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); }
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: var(--gold); color: var(--card); font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; }
   .btn.dark { background: var(--text); } .btn.ghost { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); min-height: 48px; font-size: 15px; }
+  .btn:disabled { opacity: .45; cursor: default; }
   .btn.pulse { animation: pulse 2.2s ease-in-out infinite; }
   .link { background: none; border: 0; color: var(--soft); font-size: 14px; cursor: pointer; font-family: inherit; padding: 10px 4px; }
   .link.u { text-decoration: underline; font-size: 13px; }
@@ -108,6 +109,10 @@
     <h2 class="serif" id="q-title"></h2>
     <p class="soft hidden" id="q-note" style="margin-top:-6px"></p>
     <div class="opts" id="q-opts"></div>
+    <div id="q-multi" class="hidden" style="display:flex; flex-direction:column; gap:8px">
+      <p class="soft tc" id="q-count">Pick up to 3</p>
+      <button class="btn" id="q-next" disabled>Continue</button>
+    </div>
     <button class="link" id="back" style="align-self:flex-start; margin-top:auto">Back</button>
   </section>
 
@@ -193,12 +198,12 @@ var Q = [
   { sec: "Your mind", t: "How has your mind been lately?", o: [o("racing", "Racing, overthinking"), o("heavy", "Heavy, low"), o("scattered", "Distracted, scattered"), o("calm", "Mostly at peace")] },
   { sec: "Your emotions", t: "How do your emotions feel most days?", o: [o("steady", "Steady"), o("updown", "Up and down"), o("numb", "Numb or far away"), o("over", "Easily overwhelmed")] },
   { sec: "Your will", t: "When you sense what God is asking of you, you usually...", o: [o("yes", "Say yes quickly"), o("follow", "Want to, but struggle to follow through"), o("hesitate", "Hesitate and overthink it"), o("resist", "Push back, if I'm honest")] },
-  { sec: "Who you are", t: "How do you recharge?", o: [o("alone", "Alone and quiet"), o("few", "With a few close people"), o("crowd", "Around lots of people"), o("active", "Moving, outdoors, active")] },
-  { sec: "Who you are", t: "What lights you up?", o: [o("build", "Building or creating"), o("help", "Helping people"), o("learn", "Learning and ideas"), o("health", "Health and sport"), o("art", "Music and art"), o("lead", "Leading")] },
-  { sec: "Who you are", t: "What do people usually come to you for?", o: [o("encourage", "Encouragement"), o("wisdom", "Advice"), o("done", "Getting things done"), o("welcome", "Feeling welcome, a laugh"), o("pray", "Prayer")] },
+  { sec: "Who you are", t: "How do you recharge?", multi: 3, o: [o("alone", "Alone and quiet"), o("few", "With a few close people"), o("crowd", "Around lots of people"), o("active", "Moving, outdoors, active")] },
+  { sec: "Who you are", t: "What lights you up?", multi: 3, o: [o("build", "Building or creating"), o("help", "Helping people"), o("learn", "Learning and ideas"), o("health", "Health and sport"), o("art", "Music and art"), o("lead", "Leading")] },
+  { sec: "Who you are", t: "What do people usually come to you for?", multi: 3, o: [o("encourage", "Encouragement"), o("wisdom", "Advice"), o("done", "Getting things done"), o("welcome", "Feeling welcome, a laugh"), o("pray", "Prayer")] },
   { sec: "Your walk", t: "Where are you in your walk with God?", o: [o("new", "Just getting started", "Still finding my way around the Bible"), o("growing", "Growing", "I read, but it doesn't stick yet"), o("rooted", "Years in", "I want it hidden in my heart"), o("close", "Walking closely", "I want to go deeper")] },
   { sec: "Your story", t: "How did you come to faith?", o: [o("grew", "I grew up in church"), o("adult", "I came to Jesus as an adult"), o("back", "I came back after time away"), o("exploring", "I'm still exploring who Jesus is")] },
-  { sec: "Your story", t: "What have you walked through?", note: "Optional. It only shapes your result. It's saved only if you say so on the next screen, and never shown to anyone.", o: [o("loss", "Loss or grief"), o("relationship", "A broken relationship"), o("health", "A hard season of health"), o("habit", "An addiction or a habit"), o("church", "Hurt from church or Christians"), o("skip", "I'd rather not say")] },
+  { sec: "Your story", t: "What have you walked through?", multi: 3, note: "Optional. It only shapes your result. It's saved only if you say so on the next screen, and never shown to anyone.", o: [o("loss", "Loss or grief"), o("relationship", "A broken relationship"), o("money", "Money pressure or debt"), o("identity", "Not knowing who I am"), o("health", "A hard season of health"), o("habit", "An addiction or a habit"), o("church", "Hurt from church or Christians"), o("skip", "I'd rather not say")] },
   { sec: "Your walk", t: "Who's walking with you?", o: [o("friends", "A few friends who'd notice"), o("church", "My church, but not day to day"), o("alone", "Mostly on my own"), o("want", "I'd like that, but don't have it yet")] },
   { sec: "Your walk", t: "What usually gets in the way of time with God?", o: [o("busy", "Busy days"), o("forget", "I forget what I read"), o("stop", "I start strong, then stop"), o("where", "I don't know where to start")] }
 ];
@@ -257,8 +262,11 @@ function insights(a, s) {
     relationship: ["Thank you for sharing what you've walked through. “Come to me, all you who labor and are heavily burdened, and I will give you rest.”", "Matthew 11:28"],
     health: ["Thank you for sharing what you've walked through. “Come to me, all you who labor and are heavily burdened, and I will give you rest.”", "Matthew 11:28"],
     church: ["Thank you for sharing what you've walked through. Jesus' own invitation still stands: “Come to me, all you who labor and are heavily burdened, and I will give you rest.”", "Matthew 11:28"],
-    habit: ["You named a habit. There is a way out: God “will also make the way of escape.”", "1 Corinthians 10:13"] }[a[9]];
-  if (story) add(story[0], story[1]);
+    habit: ["You named a habit. There is a way out: God “will also make the way of escape.”", "1 Corinthians 10:13"],
+    money: ["You named money pressure. Jesus said of what we need day to day, “your heavenly Father knows that you need all these things.”", "Matthew 6:32"],
+    identity: ["You named not knowing who you are. Scripture says of those in Christ, “we are his workmanship, created in Christ Jesus for good works.”", "Ephesians 2:10"] };
+  var said = 0;
+  (Array.isArray(a[9]) ? a[9] : []).forEach(function (k) { if (story[k] && said < 2 && out.length < 4) { var n = out.length; add(story[k][0], story[k][1]); if (out.length > n) said++; } });
   var emo = { numb: ["You said you've felt numb or far away. The invitation still stands: “Draw near to God, and he will draw near to you.”", "James 4:8"],
     over: ["You said you get overwhelmed easily. You can pray what David prayed: “when my heart is overwhelmed. Lead me to the rock that is higher than I.”", "Psalm 61:2"] }[a[2]];
   if (emo) add(emo[0], emo[1]);
@@ -268,8 +276,9 @@ function insights(a, s) {
     yes: ["You said you're quick to say yes to God. Keep His Word close, so you know His voice.", ""] }[a[3]];
   if (will) add(will[0], will[1]);
   var come = { encourage: ["People come to you for encouragement. Let others pour back into you too: “exhort one another, and build each other up.”", "1 Thessalonians 5:11"],
-    pray: ["People come to you for prayer. In a prayer group, others can pray for you too.", ""] }[a[6]];
-  if (come) add(come[0], come[1]);
+    pray: ["People come to you for prayer. In a prayer group, others can pray for you too.", ""] };
+  var comes = Array.isArray(a[6]) ? a[6] : [];
+  for (var c = 0; c < comes.length; c++) if (come[comes[c]]) { add(come[comes[c]][0], come[comes[c]][1]); break; }
   return out;
 }
 var HELP = { busy: "Five minutes a day fits busy days. One short verse at a time.", forget: "Each verse comes back right before you'd forget it, so it sticks.", stop: "Small daily steps, and a free streak freeze for the days you miss.", where: "Your path gives you the next verse each day, so you always know where to start." };
@@ -288,20 +297,43 @@ function renderQ() {
   $("q-title").textContent = q.t;
   $("q-note").textContent = q.note || ""; $("q-note").classList.toggle("hidden", !q.note);
   $("q-opts").innerHTML = "";
+  var picked = q.multi ? (Array.isArray(answers[step - 1]) ? answers[step - 1].slice() : []) : null;
+  $("q-multi").classList.toggle("hidden", !q.multi);
+  function sync() {
+    if (!q.multi) return;
+    $("q-count").textContent = picked.length ? picked.length + " of " + q.multi + " picked" : "Pick up to " + q.multi;
+    $("q-next").disabled = !picked.length;
+  }
   q.o.forEach(function (op) {
     var b = document.createElement("button");
-    b.className = "opt rise" + (answers[step - 1] === op.id ? " pick" : "");
+    var on = q.multi ? picked.indexOf(op.id) >= 0 : answers[step - 1] === op.id;
+    b.className = "opt rise" + (on ? " pick" : "");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
     b.innerHTML = "<b>" + esc(op.t) + "</b>" + (op.s ? "<span>" + esc(op.s) + "</span>" : "");
     b.onclick = function () {
+      if (q.multi) {
+        var i = picked.indexOf(op.id);
+        if (i >= 0) picked.splice(i, 1);
+        else if (op.id === "skip") picked = ["skip"];
+        else {
+          var k = picked.indexOf("skip"); if (k >= 0) picked.splice(k, 1);
+          if (picked.length >= q.multi) { toast("Pick up to " + q.multi + ". Tap one to unpick it."); return; }
+          picked.push(op.id);
+        }
+        Array.prototype.forEach.call($("q-opts").children, function (el, j) { var p = picked.indexOf(q.o[j].id) >= 0; el.classList.toggle("pick", p); el.setAttribute("aria-pressed", p ? "true" : "false"); });
+        answers[step - 1] = picked.slice(); sync(); return;
+      }
       if (busy) return; busy = true; b.classList.add("pick");
       setTimeout(function () { answers[step - 1] = op.id; busy = false; next(); }, 300);
     };
     $("q-opts").appendChild(b);
   });
+  sync();
 }
+$("q-next").onclick = function () { if (Array.isArray(answers[step - 1]) && answers[step - 1].length) next(); };
 function next() {
   if (step < 12) { step++; renderQ(); show("s-q"); return; }
-  var walked = answers[9] && answers[9] !== "skip";
+  var walked = Array.isArray(answers[9]) && answers[9].length && answers[9][0] !== "skip";
   $("story-wrap").classList.toggle("hidden", !walked);
   show("s-email"); setTimeout(function () { $("email").focus(); }, 50);
 }
@@ -318,7 +350,7 @@ $("save").onclick = function () {
   var email = $("email").value.trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("email-err").textContent = "Enter a valid email to save your guide, or see it without saving."; $("email").focus(); return; }
   var keepStory = !$("story-wrap").classList.contains("hidden") && $("story-ok").checked;
-  var row = { funnel: "clarity", email: email, season: answers[0], marketing_opt_in: $("mkt").checked, story_consent: keepStory, story: keepStory ? answers[9] : null, country: country, lang: "en",
+  var row = { funnel: "clarity", email: email, season: answers[0], marketing_opt_in: $("mkt").checked, story_consent: keepStory, story: keepStory ? answers[9].join(",") : null, country: country, lang: "en",
     answers: { carrying: answers[0], mind: answers[1], emotions: answers[2], will: answers[3], recharge: answers[4], lights_up: answers[5], come_to_you_for: answers[6], walk: answers[7], came_to_faith: answers[8], walking_with: answers[10], in_the_way: answers[11] } };
   $("save").disabled = true; reveal(null);
   Promise.all([
