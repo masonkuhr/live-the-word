@@ -100,6 +100,15 @@
     <p class="soft tc">Free · 3 minutes · Private</p>
   </section>
 
+  <!-- MAN OR WOMAN -->
+  <section class="screen center rise" id="s-sex">
+    <div class="label tc">Before we start</div>
+    <h2 class="serif tc">Are you a man or a woman?</h2>
+    <p class="muted tc">For an even more personal guide. We'll match you with someone in Scripture who walked through a season like yours.</p>
+    <div class="opts"><button class="opt" id="sex-m"><b>Man</b></button><button class="opt" id="sex-w"><b>Woman</b></button></div>
+    <button class="link u" id="sex-skip" style="align-self:center">Skip</button>
+  </section>
+
   <!-- QUESTION -->
   <section class="screen" id="s-q">
     <div style="display:flex; flex-direction:column; gap:8px">
@@ -186,6 +195,8 @@
 <script>
 // LAUNCH SWITCH: turn STORES_LIVE on when the apps are released (Dec 19), same as /get.
 var STORES_LIVE = false;
+// WOMEN_LIVE: ask "man or woman" first and show a woman from Scripture to women. Off until Mason approves the wording.
+var WOMEN_LIVE = false;
 var APP_STORE = "https://apps.apple.com/app/id6844263885";
 var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.godcreations.livetheword";
 var SUPABASE_URL = "https://npgjqtqdvwtkgxmuppfv.supabase.co";
@@ -250,6 +261,46 @@ var S = {
     path: "Fruit of the Spirit", ref: "Galatians 5:22–23", verse: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control. Against such things there is no law." }
 };
 
+// Women in Scripture, same seasons. World English Bible, word for word, checked against the full passage.
+var SW = {
+  peace: { who: "Hannah", eyebrow: "Peace when anxiety hits", line: "Carrying something heavy for a long time. She poured out her soul to the Lord, and found peace before anything had changed.",
+    story: ["Year after year Hannah was provoked until she wept and didn't eat. In bitterness of soul she prayed to the Lord, weeping bitterly.", "1 Samuel 1:6–10"],
+    god: ["She told Eli, “I poured out my soul before Yahweh.” Then she went her way and ate, and her face wasn't sad any more. Her peace came before her answer did.", "1 Samuel 1:15–18"],
+    steps: [["Pour it out, honestly. Hannah held nothing back: “I poured out my soul before Yahweh.”", "1 Samuel 1:15"], ["Hand Him each worry by name: “casting all your worries on him, because he cares for you.”", "1 Peter 5:7"], ["Leave it with Him and take today's next step. After she prayed, Hannah went her way and ate.", "1 Samuel 1:18"]],
+    pray: "Father, I pour out my heart to You today. Thank You that You care for me. Give me Your peace, and help me trust You with what I'm carrying. In Jesus' name, amen.",
+    path: "Anxiety", ref: "Philippians 4:6", verse: "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God." },
+  identity: { who: "the woman who touched His robe", title: "A season like the woman who touched His robe", eyebrow: "Who God says I am", line: "Feeling unseen, or not enough. Jesus stopped the crowd to find her, and called her Daughter.",
+    story: ["For twelve years she had suffered and spent all she had, and was no better but grew worse. She came up behind Jesus in the crowd and touched His clothes.", "Mark 5:25–27"],
+    god: ["She was healed at once. Jesus turned to find her, and when she told Him all the truth, He said, “Daughter, your faith has made you well. Go in peace.”", "Mark 5:29–34"],
+    steps: [["Come to Him with the whole truth. She “fell down before him, and told him all the truth.”", "Mark 5:33"], ["Let God's Word speak louder than your feelings: “if anyone is in Christ, he is a new creation.”", "2 Corinthians 5:17"], ["Remember whose you are: “we are his workmanship, created in Christ Jesus for good works.”", "Ephesians 2:10"]],
+    pray: "Father, help me see myself the way Your Word describes me in Christ, not the way I feel today. Show me one step to take with You. In Jesus' name, amen.",
+    path: "Identity", ref: "2 Corinthians 5:17", verse: "Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new." },
+  freedom: { who: "Mary Magdalene", eyebrow: "Freedom from what pulls you back", line: "What held you isn't the end of your story. Jesus set her free, and she followed Him.",
+    story: ["Mary Magdalene was one “from whom seven demons had gone out.” Set free, she traveled with Jesus and served from what she had.", "Luke 8:1–3"],
+    god: ["After the cross she stood weeping at the tomb. The risen Jesus called her by name, “Mary,” and sent her to tell the others.", "John 20:11–18"],
+    steps: [["Bring it into the light: “If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness.”", "1 John 1:9"], ["Don't just stop. Put off the old and put on the new, filling the space with His Word: “be renewed in the spirit of your mind.”", "Ephesians 4:22–24; Psalm 119:11"], ["Plan your way out before the moment comes. God “will also make the way of escape.”", "1 Corinthians 10:13"]],
+    pray: "Jesus, I bring this to You honestly. Thank You that You set people free. Fill me with Your Word, and show me the way out when it comes. Amen.",
+    path: "Breaking Bad Habits", ref: "1 Corinthians 10:13", verse: "No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it." },
+  share: { who: "the woman at the well", title: "A season like the woman at the well", eyebrow: "Words when someone asks", line: "You don't need all the answers. She just told her town, “Come, see.”",
+    story: ["She came to draw water, and Jesus asked her for a drink. He spoke to her of living water, and told her plainly that He is the Christ.", "John 4:7–26"],
+    god: ["She left her water pot, went into the city and said, “Come, see a man who told me everything that I did.” Many believed because of her word.", "John 4:28–29, 39"],
+    steps: [["Tell what He has done for you. She simply said, “He told me everything that I did.”", "John 4:39"], ["Know a few verses by heart, and share them “with humility and fear.”", "1 Peter 3:15"], ["Invite more than you argue: “Come, see.” Then let them meet Him for themselves: “we have heard for ourselves.”", "John 4:29, 42"]],
+    pray: "Lord, put one person on my heart this week. Give me words, humility and courage to invite them to come and see. In Jesus' name, amen.",
+    path: "Romans Road", ref: "Romans 5:8", verse: "But God commends his own love toward us, in that while we were yet sinners, Christ died for us." },
+  foundations: { who: "Lydia", eyebrow: "Just exploring the Bible", line: "Listening, and wanting to understand. The Lord opened her heart to listen.",
+    story: ["Lydia, a seller of purple who worshiped God, was at a place of prayer by the river, listening as Paul spoke.", "Acts 16:13–14"],
+    god: ["“The Lord opened her heart to listen.” She and her household were baptized, and she opened her home.", "Acts 16:14–15"],
+    steps: [["Bring your questions honestly, and check what you hear against Scripture, like the Bereans, “examining the Scriptures daily.”", "Acts 17:11"], ["Start with Jesus. John wrote his Gospel “that you may believe that Jesus is the Christ, the Son of God.”", "John 20:31"], ["Come and see with someone. Lydia listened alongside other women at a place of prayer.", "Acts 16:13"]],
+    pray: "God, if You are there, I want to know You. Open my heart to listen, and show me who Jesus is as I read. Amen.",
+    path: "Psalm 23", ref: "Psalm 23:1", verse: "Yahweh is my shepherd: I shall lack nothing." },
+  grow: { who: "Martha", eyebrow: "Growing, and wanting more", line: "Faithful and busy serving. Jesus didn't wave her service away; He called her back to the one thing.",
+    story: ["Martha welcomed Jesus into her home and was distracted with much serving, while her sister Mary sat at His feet and heard His word.", "Luke 10:38–40"],
+    god: ["Jesus answered, “Martha, Martha, you are anxious and troubled about many things, but one thing is needed.” Later she told Him, “I have come to believe that you are the Christ, God's Son.”", "Luke 10:41–42; John 11:27"],
+    steps: [["Choose the one thing first. Sit at His feet before you serve: “one thing is needed.”", "Luke 10:42"], ["Ask God what to prune: “Search me, God, and know my heart… See if there is any wicked way in me.”", "Psalm 139:23–24"], ["Let someone sharpen you. Ask a friend further along in the faith what they see: “Iron sharpens iron.”", "Proverbs 27:17"]],
+    pray: "Father, thank You for every good thing You are doing. Search my heart, and cut away what doesn't bear fruit. Keep me close to You, because apart from You I can do nothing. In Jesus' name, amen.",
+    path: "Fruit of the Spirit", ref: "Galatians 5:22–23", verse: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control. Against such things there is no law." }
+};
+
 // What your answers show: only reflects back what they chose, plus Scripture or a real app feature.
 function insights(a, s) {
   var out = [], used = s.steps.map(function (x) { return x[1]; }).join(" ");
@@ -288,7 +339,7 @@ var WALK = { friends: "You have friends who'd notice. Invite them into a private
 
 var $ = function (id) { return document.getElementById(id); };
 var step = 0, answers = [], busy = false, country = null;
-function show(id) { ["s-start", "s-q", "s-email", "s-load", "s-result"].forEach(function (s) { $(s).classList.toggle("on", s === id); }); window.scrollTo(0, 0); }
+function show(id) { ["s-start", "s-sex", "s-q", "s-email", "s-load", "s-result"].forEach(function (s) { $(s).classList.toggle("on", s === id); }); window.scrollTo(0, 0); }
 function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
 function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2400); }
 
@@ -344,8 +395,14 @@ function next() {
     : "We'll email you your guide and a code to sign in, then next steps for your season, Bible study invites and encouragement. Unsubscribe any time. This creates your free account, no password needed. See our <a href=\"/privacy\" style=\"color:var(--gold)\">Privacy Policy</a>.";
   show("s-email"); setTimeout(function () { $("email").focus(); }, 50);
 }
-$("begin").onclick = function () { step = 0; answers = []; next(); };
-$("back").onclick = function () { if (step > 1) { step--; renderQ(); } else { step = 0; show("s-start"); } };
+var sex = null;
+$("begin").onclick = function () { step = 0; answers = []; sex = null; if (WOMEN_LIVE) show("s-sex"); else next(); };
+$("sex-m").onclick = function () { sex = "man"; next(); };
+$("sex-w").onclick = function () { sex = "woman"; next(); };
+$("sex-skip").onclick = function () { sex = null; next(); };
+function season() { var k = answers[0]; return (sex === "woman" && SW[k]) || S[k] || S.peace; }
+function seasonTitle(s) { return s.title || ("A season like " + s.who + "'s"); }
+$("back").onclick = function () { if (step > 1) { step--; renderQ(); } else { step = 0; show(WOMEN_LIVE ? "s-sex" : "s-start"); } };
 $("restart").onclick = function () { step = 0; answers = []; $("email").value = ""; show("s-start"); };
 $("email").oninput = function () { $("email-err").textContent = ""; };
 
@@ -358,7 +415,7 @@ $("save").onclick = function () {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("email-err").textContent = "Enter a valid email to save your guide, or see it without saving."; $("email").focus(); return; }
   var keepStory = !$("story-wrap").classList.contains("hidden") && $("story-ok").checked;
   var row = { funnel: "clarity", email: email, season: answers[0], marketing_opt_in: $("mkt-wrap").classList.contains("hidden") ? true : $("mkt").checked, story_consent: keepStory, story: keepStory ? answers[9].join(",") : null, country: country, lang: "en",
-    answers: { carrying: answers[0], mind: answers[1], emotions: answers[2], will: answers[3], recharge: answers[4], lights_up: answers[5], come_to_you_for: answers[6], walk: answers[7], came_to_faith: answers[8], walking_with: answers[10], in_the_way: answers[11] } };
+    answers: { sex: sex, carrying: answers[0], mind: answers[1], emotions: answers[2], will: answers[3], recharge: answers[4], lights_up: answers[5], come_to_you_for: answers[6], walk: answers[7], came_to_faith: answers[8], walking_with: answers[10], in_the_way: answers[11] } };
   $("save").disabled = true; reveal(null);
   // Save through the quiz-guide server function (also emails the guide and adds opt-ins to Brevo).
   // If that function isn't set up yet, save straight to the table instead.
@@ -380,9 +437,9 @@ $("save").onclick = function () {
 $("nosave").onclick = function () { reveal(null); $("r-saved").classList.add("hidden"); };
 
 function reveal() {
-  var s = S[answers[0]] || S.peace;
+  var s = season();
   $("r-eyebrow").textContent = "Your season · " + s.eyebrow;
-  $("r-title").textContent = "A season like " + s.who + "'s";
+  $("r-title").textContent = seasonTitle(s);
   $("r-line").textContent = s.line;
   var ins = insights(answers, s);
   $("r-ins").innerHTML = ins.map(function (x) { return "<p>" + esc(x[0]) + (x[1] ? "<small>" + esc(x[1]) + "</small>" : "") + "</p>"; }).join("");
@@ -413,8 +470,8 @@ function reveal() {
 }
 $("ios").href = APP_STORE; $("android").href = PLAY_STORE;
 $("share").onclick = function () {
-  var s = S[answers[0]] || S.peace;
-  var text = "I'm in a season like " + s.who + "'s. Who in the Bible walked through what you're walking through?";
+  var s = season();
+  var text = "I'm in " + seasonTitle(s).replace(/^A /, "a ") + ". Who in the Bible walked through what you're walking through?";
   var url = "https://livethewordapp.com/quiz";
   if (navigator.share) navigator.share({ title: "Live the Word", text: text, url: url }).catch(function () {});
   else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast("Copied. Paste it anywhere to share."); });
