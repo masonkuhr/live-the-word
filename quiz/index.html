@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who in the Bible walked through what you're walking through? · Live the Word</title>
+<meta name="description" content="A free biblical clarity guide. 12 honest questions, 3 minutes. Find the person in Scripture who walked through a season like yours, what God did, and 3 biblical steps for this week.">
+<meta property="og:title" content="Who in the Bible walked through what you're walking through?">
+<meta property="og:description" content="Free biblical clarity guide · 12 questions, 3 minutes">
+<meta property="og:url" content="https://livethewordapp.com/quiz">
+<meta property="og:image" content="https://livethewordapp.com/icon-512.png">
+<meta name="theme-color" content="#f6f0e4">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root { --bg:#f6f0e4; --text:#2a251f; --muted:#5e5549; --soft:#6b6256; --gold:#8a6420; --gold2:#b4852c; --card:#fffbf3; --line:#e2d7c2; --chip:#efe3c8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { min-height: 100vh; display: flex; justify-content: center; overflow-x: hidden; }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  main { position: relative; width: 100%; max-width: 460px; min-height: 100vh; padding: 22px 22px 36px; display: flex; flex-direction: column; gap: 16px; }
+  .orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+  .o1 { top: -70px; left: -90px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(242,213,142,.55), rgba(242,213,142,0) 70%); animation: d1 9s ease-in-out infinite; }
+  .o2 { bottom: 30px; right: -100px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(214,190,140,.45), rgba(214,190,140,0) 70%); animation: d2 11s ease-in-out infinite; }
+  main > * { position: relative; z-index: 1; }
+  @keyframes d1 { 50% { transform: translate(40px, 30px) } } @keyframes d2 { 50% { transform: translate(-36px, -24px) } }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+  @keyframes swap { 0% { opacity: 0; transform: translateY(8px) } 12%,88% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-8px) } }
+  @keyframes sheen { 0% { transform: translateX(-100%) } 100% { transform: translateX(450%) } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(138,100,32,.35) } 50% { box-shadow: 0 0 0 12px rgba(138,100,32,0) } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  .float { animation: float 4s ease-in-out infinite; } .rise { animation: rise .45s ease-out both; }
+  .top { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .top img { width: 34px; height: auto; }
+  .screen { display: none; flex-direction: column; gap: 14px; flex: 1; }
+  .screen.on { display: flex; }
+  .center { justify-content: center; }
+  .pill { align-self: center; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); background: var(--chip); border-radius: 999px; padding: 6px 12px; }
+  h1 { margin: 0; font-size: 31px; line-height: 1.12; font-weight: 600; text-align: center; }
+  h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; }
+  p { margin: 0; line-height: 1.5; }
+  .muted { color: var(--muted); } .soft { color: var(--soft); font-size: 13px; }
+  .tc { text-align: center; }
+  .rot { height: 30px; display: flex; justify-content: center; overflow: hidden; }
+  .rot span { font-size: 21px; font-style: italic; color: var(--gold); animation: swap 2.6s ease-in-out infinite; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .card.shine { position: relative; overflow: hidden; }
+  .card.shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 80px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); animation: sheen 2.8s ease-in-out infinite; }
+  .label { font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: var(--gold); color: var(--card); font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; }
+  .btn.dark { background: var(--text); } .btn.ghost { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); min-height: 48px; font-size: 15px; }
+  .btn.pulse { animation: pulse 2.2s ease-in-out infinite; }
+  .link { background: none; border: 0; color: var(--soft); font-size: 14px; cursor: pointer; font-family: inherit; padding: 10px 4px; }
+  .link.u { text-decoration: underline; font-size: 13px; }
+  .bar { height: 5px; border-radius: 3px; background: #e7dcc7; overflow: hidden; } .bar i { display: block; height: 5px; background: var(--gold2); transition: width .4s ease; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt { text-align: left; min-height: 58px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-family: inherit; transition: background .2s, border-color .2s; }
+  .opt b { font-size: 16px; font-weight: 600; } .opt span { font-size: 13px; color: var(--soft); }
+  .opt.pick { background: #f1e2bf; border: 1.5px solid var(--gold); }
+  input[type=email] { width: 100%; height: 52px; border: 1px solid #d9ccb3; border-radius: 14px; background: var(--card); padding: 0 16px; font-size: 16px; font-family: inherit; color: var(--text); }
+  .check { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: var(--soft); }
+  .check input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--gold); flex: none; }
+  .err { color: #a3332d; font-size: 13px; min-height: 18px; }
+  .ring { position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; align-self: center; }
+  .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #e7dcc7; border-top-color: var(--gold); animation: spin 1.4s linear infinite; }
+  .ring img { width: 74px; }
+  .verse { font-size: 18px; line-height: 1.45; font-style: italic; }
+  .ref { font-size: 13px; font-weight: 600; color: var(--gold); }
+  .ins { display: flex; flex-direction: column; gap: 10px; } .ins p { font-size: 15px; } .ins small { display: block; color: var(--gold); font-weight: 600; font-size: 12.5px; margin-top: 2px; }
+  ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; } ol.steps li { font-size: 15px; line-height: 1.5; } ol.steps small { color: var(--gold); font-weight: 600; font-size: 12.5px; }
+  .stores { display: flex; gap: 8px; }
+  .store { flex: 1; height: 56px; border-radius: 14px; background: var(--text); color: var(--card); text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .store span { font-size: 10.5px; opacity: .8; } .store strong { font-size: 16px; }
+  .hidden { display: none !important; }
+  #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--card); padding: 11px 18px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; z-index: 9; pointer-events: none; }
+  #toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+<main>
+  <div class="top"><img src="/get/dove.png" alt=""><span>Live the Word</span></div>
+
+  <!-- START -->
+  <section class="screen on center" id="s-start">
+    <div style="display:flex; justify-content:center"><img class="float" src="/get/dove.png" alt="" style="width:120px"></div>
+    <div class="pill rise">Free biblical clarity guide</div>
+    <h1 class="serif rise">Who in the Bible walked through what you're walking through?</h1>
+    <div class="rot" aria-hidden="true"><span id="rot" class="serif">through anxiety</span></div>
+    <p class="muted tc">12 honest questions, 3 minutes. Find the person in Scripture who walked through a season like yours, what God did, and 3 biblical steps for this week.</p>
+    <div class="card shine">
+      <div class="label">Your guide will show</div>
+      <div style="font-size:14.5px">✦ A person in Scripture who walked through a season like yours</div>
+      <div style="font-size:14.5px">✦ What God did for them</div>
+      <div style="font-size:14.5px">✦ 3 biblical steps for this week, a verse and a prayer</div>
+    </div>
+    <button class="btn pulse" id="begin">Get my clarity guide</button>
+    <p class="soft tc">Free · 3 minutes · Private</p>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="s-q">
+    <div style="display:flex; flex-direction:column; gap:8px">
+      <div class="label" id="q-sec"></div>
+      <div class="bar"><i id="q-bar" style="width:0"></i></div>
+    </div>
+    <h2 class="serif" id="q-title"></h2>
+    <p class="soft hidden" id="q-note" style="margin-top:-6px"></p>
+    <div class="opts" id="q-opts"></div>
+    <button class="link" id="back" style="align-self:flex-start; margin-top:auto">Back</button>
+  </section>
+
+  <!-- EMAIL -->
+  <section class="screen center rise" id="s-email">
+    <div class="bar"><i style="width:100%"></i></div>
+    <div style="display:flex; justify-content:center"><img class="float" src="/get/dove.png" alt="" style="width:96px"></div>
+    <h2 class="serif tc" style="font-size:30px">Your clarity guide is ready</h2>
+    <p class="muted tc">Enter your email to see it now and save it to your free Live the Word account.</p>
+    <label for="email" style="font-size:14px; font-weight:600">Email</label>
+    <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" style="margin-top:-8px">
+    <div class="err" id="email-err" role="alert"></div>
+    <label class="check hidden" id="story-wrap"><input type="checkbox" id="story-ok"> Save my answer to "What have you walked through?" to help shape my path. It's never shown to anyone.</label>
+    <label class="check"><input type="checkbox" id="mkt"> Send me occasional encouragement and updates. Unsubscribe any time.</label>
+    <button class="btn" id="save">Show my guide</button>
+    <p class="soft tc">This creates your free account, so your guide and path are waiting in the app. No password needed. We'll email you a code to sign in. See our <a href="/privacy" style="color:var(--gold)">Privacy Policy</a>.</p>
+    <button class="link u" id="nosave">See my guide without saving it</button>
+  </section>
+
+  <!-- LOADING -->
+  <section class="screen center" id="s-load" style="align-items:center; text-align:center">
+    <div class="ring"><img class="float" src="/get/dove.png" alt=""></div>
+    <p class="serif" style="font-size:22px; font-weight:600">Finding your season…</p>
+    <p class="soft" style="font-size:14px">Reading your answers alongside Scripture</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen rise" id="s-result">
+    <div class="label" id="r-eyebrow">Your season</div>
+    <h2 class="serif" style="font-size:34px; line-height:1.1" id="r-title"></h2>
+    <p style="font-size:15.5px; font-weight:600" id="r-line"></p>
+    <p class="soft hidden" id="r-saved" style="font-size:13.5px"></p>
+    <div id="cta-top"></div>
+
+    <div class="card" id="r-ins-card"><div class="label">What your answers show</div><div class="ins" id="r-ins"></div></div>
+    <div class="card"><div class="label">Their story</div><p id="r-story"></p></div>
+    <div class="card"><div class="label">What God did</div><p id="r-god"></p></div>
+    <div class="card"><div class="label">3 biblical steps for this season</div><ol class="steps" id="r-steps"></ol></div>
+    <div class="card"><div class="label">Pray this today</div><p class="serif verse" id="r-pray" style="font-size:17px"></p></div>
+    <div class="card"><div class="label">What helps you most</div><p id="r-help"></p></div>
+    <div class="card"><div class="label">Walk it with</div><p id="r-walk"></p></div>
+
+    <div class="card" style="background:#fff8ea">
+      <div class="label" id="r-path"></div>
+      <p class="serif verse" id="r-verse"></p>
+      <span class="ref" id="r-ref"></span>
+    </div>
+
+    <div class="card">
+      <div class="label">Your first 3 steps in the app</div>
+      <ol class="steps"><li>Open <b>Paths</b> and choose <b id="r-path2"></b>. It's free.</li><li>Learn <b id="r-ref2"></b> today. About 5 minutes.</li><li>Go to <b>Group</b>, start a prayer group and invite one friend.</li></ol>
+    </div>
+
+    <div id="cta-paid" class="hidden" style="display:flex; flex-direction:column; gap:10px">
+      <div style="font-size:15px; font-weight:600; text-align:center">Start your path free in the app</div>
+      <div class="stores"><a class="store" id="ios" href="#"><span>Download on the</span><strong>App Store</strong></a><a class="store" id="android" href="#"><span>Get it on</span><strong>Google Play</strong></a></div>
+      <a class="btn ghost" href="/">Or start free in your browser</a>
+    </div>
+    <div id="cta-web" class="hidden" style="display:flex; flex-direction:column; gap:10px">
+      <a class="btn dark" href="/">Start your path now, free</a>
+      <p class="soft tc" id="cta-web-note">Free to start. Works right here in your browser, no download needed.</p>
+    </div>
+
+    <button class="btn ghost" id="share">Share my season</button>
+    <p class="soft tc">Free to start · 15 paths free, always · No ads, ever</p>
+    <button class="link" id="restart" style="align-self:center">Start over</button>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+// LAUNCH SWITCH: turn STORES_LIVE on when the apps are released (Dec 19), same as /get.
+var STORES_LIVE = false;
+var APP_STORE = "https://apps.apple.com/app/id6844263885";
+var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.godcreations.livetheword";
+var SUPABASE_URL = "https://npgjqtqdvwtkgxmuppfv.supabase.co";
+var SUPABASE_KEY = "sb_publishable_L99wOYDyGsMpA7AHfgM1gw_sXEdnebe"; // public key; row-level security protects the data
+var FREE = ["AF","BF","BI","CF","TD","CD","ER","ET","GM","GW","KP","LR","MG","MW","ML","MZ","NE","RW","SL","SO","SS","SD","SY","TG","UG","YE","AO","BD","BJ","BT","BO","CV","KH","CM","KM","CG","CI","DJ","EG","SZ","GH","GN","HT","HN","IN","JO","KE","KI","KG","LA","LB","LS","MR","FM","MN","MA","MM","NP","NI","NG","PK","PG","PH","WS","ST","SN","SB","LK","TJ","TZ","TL","TN","UZ","VU","VN","PS","ZM","ZW"];
+
+function o(id, t, s) { return { id: id, t: t, s: s || "" }; }
+var Q = [
+  { sec: "Your heart", t: "What are you carrying most right now?", o: [o("peace", "Anxiety or worry", "My mind won't settle"), o("identity", "Doubting who I am", "I don't feel like enough"), o("freedom", "Something I can't break free from", "It keeps pulling me back"), o("share", "A desire to share my faith", "But I freeze when someone asks"), o("foundations", "Curiosity about the Bible", "I want to understand it for myself"), o("grow", "Growing, and I want more", "God's been good. I want Him to refine me")] },
+  { sec: "Your mind", t: "How has your mind been lately?", o: [o("racing", "Racing, overthinking"), o("heavy", "Heavy, low"), o("scattered", "Distracted, scattered"), o("calm", "Mostly at peace")] },
+  { sec: "Your emotions", t: "How do your emotions feel most days?", o: [o("steady", "Steady"), o("updown", "Up and down"), o("numb", "Numb or far away"), o("over", "Easily overwhelmed")] },
+  { sec: "Your will", t: "When you sense what God is asking of you, you usually...", o: [o("yes", "Say yes quickly"), o("follow", "Want to, but struggle to follow through"), o("hesitate", "Hesitate and overthink it"), o("resist", "Push back, if I'm honest")] },
+  { sec: "Who you are", t: "How do you recharge?", o: [o("alone", "Alone and quiet"), o("few", "With a few close people"), o("crowd", "Around lots of people"), o("active", "Moving, outdoors, active")] },
+  { sec: "Who you are", t: "What lights you up?", o: [o("build", "Building or creating"), o("help", "Helping people"), o("learn", "Learning and ideas"), o("health", "Health and sport"), o("art", "Music and art"), o("lead", "Leading")] },
+  { sec: "Who you are", t: "What do people usually come to you for?", o: [o("encourage", "Encouragement"), o("wisdom", "Advice"), o("done", "Getting things done"), o("welcome", "Feeling welcome, a laugh"), o("pray", "Prayer")] },
+  { sec: "Your walk", t: "Where are you in your walk with God?", o: [o("new", "Just getting started", "Still finding my way around the Bible"), o("growing", "Growing", "I read, but it doesn't stick yet"), o("rooted", "Years in", "I want it hidden in my heart"), o("close", "Walking closely", "I want to go deeper")] },
+  { sec: "Your story", t: "How did you come to faith?", o: [o("grew", "I grew up in church"), o("adult", "I came to Jesus as an adult"), o("back", "I came back after time away"), o("exploring", "I'm still exploring who Jesus is")] },
+  { sec: "Your story", t: "What have you walked through?", note: "Optional. It only shapes your result. It's saved only if you say so on the next screen, and never shown to anyone.", o: [o("loss", "Loss or grief"), o("relationship", "A broken relationship"), o("health", "A hard season of health"), o("habit", "An addiction or a habit"), o("church", "Hurt from church or Christians"), o("skip", "I'd rather not say")] },
+  { sec: "Your walk", t: "Who's walking with you?", o: [o("friends", "A few friends who'd notice"), o("church", "My church, but not day to day"), o("alone", "Mostly on my own"), o("want", "I'd like that, but don't have it yet")] },
+  { sec: "Your walk", t: "What usually gets in the way of time with God?", o: [o("busy", "Busy days"), o("forget", "I forget what I read"), o("stop", "I start strong, then stop"), o("where", "I don't know where to start")] }
+];
+
+// Every quote is the World English Bible (WEB), word for word, checked against the full passage.
+var S = {
+  peace: { who: "Elijah", eyebrow: "Peace when anxiety hits", line: "Worn out and running on empty. God met him with rest before the road.",
+    story: ["Elijah ran for his life, sat down under a juniper tree in the wilderness and told God, “It is enough.”", "1 Kings 19:3–4"],
+    god: ["He let him sleep. An angel touched him twice with bread and water: “Arise and eat, because the journey is too great for you.” Then God spoke in a still small voice.", "1 Kings 19:5–12"],
+    steps: [["Rest is not failure. God let Elijah sleep and eat before He said anything else.", "1 Kings 19:5–7"], ["Hand Him each worry by name. Write down what's on your mind and pray over each one: “casting all your worries on him, because he cares for you.”", "1 Peter 5:7"], ["Don't walk it alone. Tell one friend this week how you're really doing: “Two are better than one.”", "Ecclesiastes 4:9–10"]],
+    pray: "Father, I bring You what I'm carrying today. Thank You that You care for me. Give me Your peace, and help me hear Your voice. In Jesus' name, amen.",
+    path: "Anxiety", ref: "Philippians 4:6", verse: "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God." },
+  identity: { who: "Gideon", eyebrow: "Who God says I am", line: "Seeing yourself as the least. God saw more in him than he saw in himself.",
+    story: ["Gideon was beating out wheat in a wine press to hide it from the Midianites. When God called him, he said, “I am the least in my father's house.”", "Judges 6:11, 15"],
+    god: ["God called him “you mighty man of valor” and promised him, “Surely I will be with you.”", "Judges 6:12, 16"],
+    steps: [["Let God's Word speak louder than your feelings: “if anyone is in Christ, he is a new creation.”", "2 Corinthians 5:17"], ["Take one small step, even afraid. Gideon was afraid, and still did what God said, by night.", "Judges 6:27"], ["Your weakness isn't a disqualifier. God made Gideon's army smaller so no one could boast that their own hand saved them.", "Judges 7:2"]],
+    pray: "Father, help me see myself the way Your Word describes me in Christ, not the way I feel today. Show me one step to take with You. In Jesus' name, amen.",
+    path: "Identity", ref: "2 Corinthians 5:17", verse: "Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new." },
+  freedom: { who: "Peter", eyebrow: "Freedom from what pulls you back", line: "Falling short isn't the end of your story. Jesus restored him and sent him.",
+    story: ["Peter denied knowing Jesus three times. Then the Lord looked at him, and he went out and wept bitterly.", "Luke 22:54–62"],
+    god: ["After breakfast by the sea, Jesus asked Peter three times about his love for Him, and each time gave him a job to do. The last was “Feed my sheep.”", "John 21:15–17"],
+    steps: [["Bring it into the light: “If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness.”", "1 John 1:9"], ["Don't just stop. Put off the old and put on the new, filling the space with His Word: “be renewed in the spirit of your mind.”", "Ephesians 4:22–24; Psalm 119:11"], ["Plan your way out before the moment comes. God “will also make the way of escape.”", "1 Corinthians 10:13"]],
+    pray: "Jesus, I bring this to You honestly. Thank You that You restore. Fill me with Your Word, and show me the way out when it comes. Amen.",
+    path: "Breaking Bad Habits", ref: "1 Corinthians 10:13", verse: "No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape, that you may be able to endure it." },
+  share: { who: "Andrew", eyebrow: "Words when someone asks", line: "You don't need a sermon. Andrew just brought his brother to Jesus.",
+    story: ["Andrew first found his own brother, Simon, and said to him, “We have found the Messiah!” Then he brought him to Jesus.", "John 1:40–42"],
+    god: ["Jesus looked at Simon and gave him a new name: Peter.", "John 1:42"],
+    steps: [["Start with who's closest. Andrew “first found his own brother.”", "John 1:41"], ["Know a few verses by heart, and share them “with humility and fear.”", "1 Peter 3:15"], ["Invite more than you argue: “Come and see.”", "John 1:46"]],
+    pray: "Lord, put one person on my heart this week. Give me words, humility and courage to invite them to come and see. In Jesus' name, amen.",
+    path: "Romans Road", ref: "Romans 5:8", verse: "But God commends his own love toward us, in that while we were yet sinners, Christ died for us." },
+  foundations: { who: "Nathanael", eyebrow: "Just exploring the Bible", line: "Questions are welcome. All he was asked to do was come and see.",
+    story: ["Nathanael doubted: “Can any good thing come out of Nazareth?” Philip said to him, “Come and see.”", "John 1:46"],
+    god: ["Jesus already knew him: “when you were under the fig tree, I saw you.”", "John 1:48"],
+    steps: [["Bring your questions honestly, and check what you hear against Scripture, like the Bereans, “examining the Scriptures daily.”", "Acts 17:11"], ["Start with Jesus. John wrote his Gospel “that you may believe that Jesus is the Christ, the Son of God.”", "John 20:31"], ["Come and see with someone. Explore it with a friend or a small group.", ""]],
+    pray: "God, if You are there, I want to know You. Show me who Jesus is as I read. Amen.",
+    path: "Psalm 23", ref: "Psalm 23:1", verse: "Yahweh is my shepherd: I shall lack nothing." },
+  grow: { who: "Paul", eyebrow: "Growing, and wanting more", line: "Bearing fruit and still pressing on. Pruning isn't punishment. It comes because you're bearing fruit.",
+    story: ["Years into his ministry, writing from chains, Paul said, “Not that I have already obtained, or am already made perfect; but I press on.”", "Philippians 1:13; 3:12–14"],
+    god: ["Paul begged the Lord three times to take his thorn away. God answered, “My grace is sufficient for you, for my power is made perfect in weakness.”", "2 Corinthians 12:7–9"],
+    steps: [["Stay close to the Vine. Don't let fruitful, busy days crowd out time with Him: “apart from me you can do nothing.”", "John 15:4–5"], ["Ask God what to prune: “Search me, God, and know my heart… See if there is any wicked way in me.”", "Psalm 139:23–24"], ["Let someone sharpen you. Ask a friend further along in the faith what they see: “Iron sharpens iron.”", "Proverbs 27:17"]],
+    pray: "Father, thank You for every good thing You are doing. Search my heart, and cut away what doesn't bear fruit. Keep me close to You, because apart from You I can do nothing. In Jesus' name, amen.",
+    path: "Fruit of the Spirit", ref: "Galatians 5:22–23", verse: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control. Against such things there is no law." }
+};
+
+// What your answers show: only reflects back what they chose, plus Scripture or a real app feature.
+function insights(a, s) {
+  var out = [], used = s.steps.map(function (x) { return x[1]; }).join(" ");
+  // Skip a line whose verse already appears in the steps, so nothing repeats.
+  function add(text, ref) { if (out.length >= 4 || (ref && used.indexOf(ref) >= 0)) return; out.push([text, ref]); used += " " + ref; }
+  var mind = { racing: ["You said your mind has been racing. You don't have to hold it all: “casting all your worries on him, because he cares for you.”", "1 Peter 5:7"],
+    heavy: ["You said your mind has felt heavy and low. Jesus' invitation is open: “Come to me, all you who labor and are heavily burdened, and I will give you rest.”", "Matthew 11:28"],
+    scattered: ["You said your mind has been scattered. One verse a day, about 5 minutes, is a small enough step to keep.", ""],
+    calm: ["You said your mind has mostly been at peace. Thank God for it, and use this season to hide His Word deeper in your heart.", "Psalm 119:11"] }[a[1]];
+  if (mind) add(mind[0], mind[1]);
+  var story = { loss: ["You've walked through loss. “Yahweh is near to those who have a broken heart.”", "Psalm 34:18"],
+    relationship: ["Thank you for sharing what you've walked through. “Come to me, all you who labor and are heavily burdened, and I will give you rest.”", "Matthew 11:28"],
+    health: ["Thank you for sharing what you've walked through. “Come to me, all you who labor and are heavily burdened, and I will give you rest.”", "Matthew 11:28"],
+    church: ["Thank you for sharing what you've walked through. Jesus' own invitation still stands: “Come to me, all you who labor and are heavily burdened, and I will give you rest.”", "Matthew 11:28"],
+    habit: ["You named a habit. There is a way out: God “will also make the way of escape.”", "1 Corinthians 10:13"] }[a[9]];
+  if (story) add(story[0], story[1]);
+  var emo = { numb: ["You said you've felt numb or far away. The invitation still stands: “Draw near to God, and he will draw near to you.”", "James 4:8"],
+    over: ["You said you get overwhelmed easily. You can pray what David prayed: “when my heart is overwhelmed. Lead me to the rock that is higher than I.”", "Psalm 61:2"] }[a[2]];
+  if (emo) add(emo[0], emo[1]);
+  var will = { follow: ["You said you want to follow through but it's hard. Small daily steps beat big promises.", ""],
+    hesitate: ["You said you hesitate and overthink. You can ask Him: “let him ask of God, who gives to all liberally and without reproach, and it will be given to him.”", "James 1:5"],
+    resist: ["You were honest that you sometimes push back. Honesty with God is a good place to start.", ""],
+    yes: ["You said you're quick to say yes to God. Keep His Word close, so you know His voice.", ""] }[a[3]];
+  if (will) add(will[0], will[1]);
+  var come = { encourage: ["People come to you for encouragement. Let others pour back into you too: “exhort one another, and build each other up.”", "1 Thessalonians 5:11"],
+    pray: ["People come to you for prayer. In a prayer group, others can pray for you too.", ""] }[a[6]];
+  if (come) add(come[0], come[1]);
+  return out;
+}
+var HELP = { busy: "Five minutes a day fits busy days. One short verse at a time.", forget: "Each verse comes back right before you'd forget it, so it sticks.", stop: "Small daily steps, and a free streak freeze for the days you miss.", where: "Your path gives you the next verse each day, so you always know where to start." };
+var WALK = { friends: "You have friends who'd notice. Invite them into a private prayer group of 2 to 8.", church: "Bring a few people from church into a private prayer group of 2 to 8, so it's day to day.", alone: "Start a private prayer group of 2 to 8 and invite one friend. You don't have to do this alone.", want: "Start a private prayer group of 2 to 8 and invite one friend. It can start with just two of you." };
+
+var $ = function (id) { return document.getElementById(id); };
+var step = 0, answers = [], busy = false, country = null;
+function show(id) { ["s-start", "s-q", "s-email", "s-load", "s-result"].forEach(function (s) { $(s).classList.toggle("on", s === id); }); window.scrollTo(0, 0); }
+function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2400); }
+
+function renderQ() {
+  var q = Q[step - 1];
+  $("q-sec").textContent = q.sec + " · " + step + " of 12";
+  $("q-bar").style.width = (step / 12 * 100) + "%";
+  $("q-title").textContent = q.t;
+  $("q-note").textContent = q.note || ""; $("q-note").classList.toggle("hidden", !q.note);
+  $("q-opts").innerHTML = "";
+  q.o.forEach(function (op) {
+    var b = document.createElement("button");
+    b.className = "opt rise" + (answers[step - 1] === op.id ? " pick" : "");
+    b.innerHTML = "<b>" + esc(op.t) + "</b>" + (op.s ? "<span>" + esc(op.s) + "</span>" : "");
+    b.onclick = function () {
+      if (busy) return; busy = true; b.classList.add("pick");
+      setTimeout(function () { answers[step - 1] = op.id; busy = false; next(); }, 300);
+    };
+    $("q-opts").appendChild(b);
+  });
+}
+function next() {
+  if (step < 12) { step++; renderQ(); show("s-q"); return; }
+  var walked = answers[9] && answers[9] !== "skip";
+  $("story-wrap").classList.toggle("hidden", !walked);
+  show("s-email"); setTimeout(function () { $("email").focus(); }, 50);
+}
+$("begin").onclick = function () { step = 0; answers = []; next(); };
+$("back").onclick = function () { if (step > 1) { step--; renderQ(); } else { step = 0; show("s-start"); } };
+$("restart").onclick = function () { step = 0; answers = []; $("email").value = ""; show("s-start"); };
+$("email").oninput = function () { $("email-err").textContent = ""; };
+
+function post(path, body) {
+  return fetch(SUPABASE_URL + path, { method: "POST", headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+}
+$("save").onclick = function () {
+  var email = $("email").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("email-err").textContent = "Enter a valid email to save your guide, or see it without saving."; $("email").focus(); return; }
+  var keepStory = !$("story-wrap").classList.contains("hidden") && $("story-ok").checked;
+  var row = { funnel: "clarity", email: email, season: answers[0], marketing_opt_in: $("mkt").checked, story_consent: keepStory, story: keepStory ? answers[9] : null, country: country, lang: "en",
+    answers: { carrying: answers[0], mind: answers[1], emotions: answers[2], will: answers[3], recharge: answers[4], lights_up: answers[5], come_to_you_for: answers[6], walk: answers[7], came_to_faith: answers[8], walking_with: answers[10], in_the_way: answers[11] } };
+  $("save").disabled = true; reveal(null);
+  Promise.all([
+    post("/rest/v1/quiz_results", row).then(function () { return true; }, function () { return false; }),
+    post("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://livethewordapp.com/"), { email: email, create_user: true }).then(function () { return true; }, function () { return false; })
+  ]).then(function (ok) {
+    $("save").disabled = false;
+    var msg = ok[0] && ok[1] ? "Saved to your free account. Check " + email + " for a code to sign in to the app." : ok[0] ? "Your guide is saved. Sign in to the app with " + email + " to find it." : "We couldn't save it just now, but your guide is below.";
+    $("r-saved").textContent = msg; $("r-saved").classList.remove("hidden");
+  });
+};
+$("nosave").onclick = function () { reveal(null); $("r-saved").classList.add("hidden"); };
+
+function reveal() {
+  var s = S[answers[0]] || S.peace;
+  $("r-eyebrow").textContent = "Your season · " + s.eyebrow;
+  $("r-title").textContent = "A season like " + s.who + "'s";
+  $("r-line").textContent = s.line;
+  var ins = insights(answers, s);
+  $("r-ins").innerHTML = ins.map(function (x) { return "<p>" + esc(x[0]) + (x[1] ? "<small>" + esc(x[1]) + "</small>" : "") + "</p>"; }).join("");
+  $("r-ins-card").classList.toggle("hidden", !ins.length);
+  $("r-story").innerHTML = esc(s.story[0]) + ' <span class="ref">' + esc(s.story[1]) + "</span>";
+  $("r-god").innerHTML = esc(s.god[0]) + ' <span class="ref">' + esc(s.god[1]) + "</span>";
+  $("r-steps").innerHTML = s.steps.map(function (x) { return "<li>" + esc(x[0]) + (x[1] ? " <small>" + esc(x[1]) + "</small>" : "") + "</li>"; }).join("");
+  $("r-pray").textContent = s.pray;
+  $("r-help").textContent = HELP[answers[11]] || HELP.where;
+  $("r-walk").textContent = WALK[answers[10]] || WALK.want;
+  $("r-path").textContent = "Your path: " + s.path + " · your first verse";
+  $("r-verse").textContent = "“" + s.verse + "”";
+  $("r-ref").textContent = s.ref + " (WEB)";
+  $("r-path2").textContent = s.path; $("r-ref2").textContent = s.ref;
+  var free = country && FREE.indexOf(country) >= 0;
+  var stores = STORES_LIVE && !free;
+  $("cta-paid").classList.toggle("hidden", !stores);
+  $("cta-web").classList.toggle("hidden", stores);
+  $("cta-web-note").textContent = free ? "Everything is free in your country. Works right here in your browser, no download needed." : "Free to start. Works right here in your browser, no download needed.";
+  // The main button also sits right under the season, so nobody has to scroll to find it.
+  var top = $("cta-top"); top.innerHTML = "";
+  var main = (stores ? $("cta-paid") : $("cta-web")).cloneNode(true);
+  main.removeAttribute("id"); main.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+  var note = main.querySelector("p"); if (note) note.remove();
+  top.appendChild(main);
+  show("s-load");
+  setTimeout(function () { show("s-result"); }, 1700);
+}
+$("ios").href = APP_STORE; $("android").href = PLAY_STORE;
+$("share").onclick = function () {
+  var s = S[answers[0]] || S.peace;
+  var text = "I'm in a season like " + s.who + "'s. Who in the Bible walked through what you're walking through?";
+  var url = "https://livethewordapp.com/quiz";
+  if (navigator.share) navigator.share({ title: "Live the Word", text: text, url: url }).catch(function () {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast("Copied. Paste it anywhere to share."); });
+};
+
+// Rotating line on the first screen
+var ROT = ["through anxiety", "through doubting who you are", "through what keeps pulling you back", "through wanting to share your faith", "through a season of growth"], ri = 0;
+if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) setInterval(function () { if ($("s-start").classList.contains("on")) { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; } }, 2600);
+
+// Country of this connection (two letters only, from Cloudflare), to show the free ending in free nations.
+function trace(u) { return fetch(u).then(function (r) { return r.text(); }).then(function (t) { var m = /^loc=([A-Z]{2})$/m.exec(t); return m ? m[1] : null; }); }
+trace("https://www.cloudflare.com/cdn-cgi/trace").catch(function () { return trace("https://1.1.1.1/cdn-cgi/trace"); }).then(function (c) { country = c; }, function () {});
+</script>
+</body>
+</html>
