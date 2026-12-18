@@ -176,18 +176,15 @@
     </div>
 
     <div id="cta-paid" class="hidden" style="display:flex; flex-direction:column; gap:10px">
-      <div style="font-size:15px; font-weight:600; text-align:center">Start your path free in the app</div>
-      <div class="stores"><a class="store" id="ios" href="#"><span>Download on the</span><strong>App Store</strong></a><a class="store" id="android" href="#"><span>Get it on</span><strong>Google Play</strong></a></div>
-      <a class="btn ghost" href="/">Or start free in your browser</a>
+      <a class="btn dark" id="app" href="/get">Start your path free in the app</a>
     </div>
     <div id="cta-web" class="hidden" style="display:flex; flex-direction:column; gap:10px">
       <a class="btn dark" href="/">Start your path now, free</a>
       <p class="soft tc" id="cta-web-note">Free to start. Works right here in your browser, no download needed.</p>
     </div>
 
-    <button class="btn ghost" id="share">Share my season</button>
     <p class="soft tc">Free to start · 15 paths free, always · No ads, ever</p>
-    <button class="link" id="restart" style="align-self:center">Start over</button>
+    <div style="display:flex; justify-content:center; gap:18px"><button class="link u" id="share">Share my season</button><button class="link u" id="restart">Start over</button></div>
   </section>
 </main>
 <div id="toast"></div>
@@ -468,7 +465,9 @@ function reveal() {
   show("s-load");
   setTimeout(function () { show("s-result"); }, 1700);
 }
-$("ios").href = APP_STORE; $("android").href = PLAY_STORE;
+// One ask: one button, to the right store for this device (a computer goes to /get, which shows a QR code).
+(function () { var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  $("app").href = ios ? APP_STORE : /Android/i.test(ua) ? PLAY_STORE : "/get"; })();
 $("share").onclick = function () {
   var s = season();
   var text = "I'm in " + seasonTitle(s).replace(/^A /, "a ") + ". Who in the Bible walked through what you're walking through?";
