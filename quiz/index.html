@@ -126,9 +126,9 @@
     <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" style="margin-top:-8px">
     <div class="err" id="email-err" role="alert"></div>
     <label class="check hidden" id="story-wrap"><input type="checkbox" id="story-ok"> Save my answer to "What have you walked through?" to help shape my path. It's never shown to anyone.</label>
-    <label class="check"><input type="checkbox" id="mkt"> Send me occasional encouragement and updates. Unsubscribe any time.</label>
+    <label class="check hidden" id="mkt-wrap"><input type="checkbox" id="mkt"> Yes, send me next steps for my season, Bible study invites and encouragement. Unsubscribe any time.</label>
     <button class="btn" id="save">Show my guide</button>
-    <p class="soft tc">This creates your free account, so your guide and path are waiting in the app. No password needed. We'll email you a code to sign in. See our <a href="/privacy" style="color:var(--gold)">Privacy Policy</a>.</p>
+    <p class="soft tc" id="email-note">We'll email you your guide and a code to sign in, then next steps for your season, Bible study invites and encouragement. Unsubscribe any time. This creates your free account, no password needed. See our <a href="/privacy" style="color:var(--gold)">Privacy Policy</a>.</p>
     <button class="link u" id="nosave">See my guide without saving it</button>
   </section>
 
@@ -190,6 +190,8 @@ var APP_STORE = "https://apps.apple.com/app/id6844263885";
 var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.godcreations.livetheword";
 var SUPABASE_URL = "https://npgjqtqdvwtkgxmuppfv.supabase.co";
 var SUPABASE_KEY = "sb_publishable_L99wOYDyGsMpA7AHfgM1gw_sXEdnebe"; // public key; row-level security protects the data
+// Where the law asks for a ticked box before any updates (EU/EEA, UK, Switzerland, Canada, Australia). Keep in step with lib/content.ts.
+var ASK = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH", "CA", "AU"];
 var FREE = ["AF","BF","BI","CF","TD","CD","ER","ET","GM","GW","KP","LR","MG","MW","ML","MZ","NE","RW","SL","SO","SS","SD","SY","TG","UG","YE","AO","BD","BJ","BT","BO","CV","KH","CM","KM","CG","CI","DJ","EG","SZ","GH","GN","HT","HN","IN","JO","KE","KI","KG","LA","LB","LS","MR","FM","MN","MA","MM","NP","NI","NG","PK","PG","PH","WS","ST","SN","SB","LK","TJ","TZ","TL","TN","UZ","VU","VN","PS","ZM","ZW"];
 
 function o(id, t, s) { return { id: id, t: t, s: s || "" }; }
@@ -335,6 +337,11 @@ function next() {
   if (step < 12) { step++; renderQ(); show("s-q"); return; }
   var walked = Array.isArray(answers[9]) && answers[9].length && answers[9][0] !== "skip";
   $("story-wrap").classList.toggle("hidden", !walked);
+  var ask = !country || ASK.indexOf(country) >= 0; // unknown country: ask, to be safe
+  $("mkt-wrap").classList.toggle("hidden", !ask);
+  $("email-note").innerHTML = ask
+    ? "We'll email you your guide and a code to sign in. This creates your free account, no password needed. See our <a href=\"/privacy\" style=\"color:var(--gold)\">Privacy Policy</a>."
+    : "We'll email you your guide and a code to sign in, then next steps for your season, Bible study invites and encouragement. Unsubscribe any time. This creates your free account, no password needed. See our <a href=\"/privacy\" style=\"color:var(--gold)\">Privacy Policy</a>.";
   show("s-email"); setTimeout(function () { $("email").focus(); }, 50);
 }
 $("begin").onclick = function () { step = 0; answers = []; next(); };
@@ -350,7 +357,7 @@ $("save").onclick = function () {
   var email = $("email").value.trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("email-err").textContent = "Enter a valid email to save your guide, or see it without saving."; $("email").focus(); return; }
   var keepStory = !$("story-wrap").classList.contains("hidden") && $("story-ok").checked;
-  var row = { funnel: "clarity", email: email, season: answers[0], marketing_opt_in: $("mkt").checked, story_consent: keepStory, story: keepStory ? answers[9].join(",") : null, country: country, lang: "en",
+  var row = { funnel: "clarity", email: email, season: answers[0], marketing_opt_in: $("mkt-wrap").classList.contains("hidden") ? true : $("mkt").checked, story_consent: keepStory, story: keepStory ? answers[9].join(",") : null, country: country, lang: "en",
     answers: { carrying: answers[0], mind: answers[1], emotions: answers[2], will: answers[3], recharge: answers[4], lights_up: answers[5], come_to_you_for: answers[6], walk: answers[7], came_to_faith: answers[8], walking_with: answers[10], in_the_way: answers[11] } };
   $("save").disabled = true; reveal(null);
   // Save through the quiz-guide server function (also emails the guide and adds opt-ins to Brevo).
