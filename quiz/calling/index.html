@@ -380,11 +380,17 @@ $("save").onclick = function () {
   var row = { funnel: "calling", email: email, season: top[0], marketing_opt_in: $("mkt-wrap").classList.contains("hidden") ? true : $("mkt").checked, story_consent: false, story: null, country: country, lang: "en",
     answers: { sex: sex, p1: answers[0], p2: answers[1], p3: answers[2], p4: answers[3], p5: answers[4], p6: answers[5], burden: answers[6], serving_now: answers[7], held_back: answers[8], top3: top.slice(0, 3) } };
   $("save").disabled = true; reveal();
-  var saved = post("/rest/v1/quiz_results", row).then(function () { return true; }, function () { return false; });
+  // Save + email the results through the quiz-guide function; if it isn't reachable, save directly.
+  var saved = fetch(SUPABASE_URL + "/functions/v1/quiz-guide", { method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify(row) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(function () { return post("/rest/v1/quiz_results", row).then(function () { return { saved: true }; }, function () { return { saved: false }; }); });
   var code = post("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://livethewordapp.com/"), { email: email, create_user: true }).then(function () { return true; }, function () { return false; });
   Promise.all([saved, code]).then(function (res) {
     $("save").disabled = false;
-    var msg = res[0] ? "Saved to your free account." + (res[1] ? " Check " + email + " for a code to sign in to the app." : "") + "" : "We couldn't save it just now, but your results are below.";
+    var f = res[0] || {};
+    var msg = f.limited ? "You've already saved results with " + email + " today. Yours are below."
+      : f.saved ? "Saved to your free account." + (f.emailed ? " We emailed your results to " + email + "." : "") + (res[1] ? " Check " + email + " for a code to sign in to the app." : "")
+      : "We couldn't save it just now, but your results are below.";
     $("r-saved").textContent = msg; $("r-saved").classList.remove("hidden");
     var okSaved = /^Saved/.test(msg); $("r-signin").classList.toggle("hidden", !okSaved); if (okSaved) $("r-signin-email").textContent = email;
   });
