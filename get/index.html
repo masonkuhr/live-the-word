@@ -176,12 +176,8 @@
     document.getElementById("inapp").classList.remove("hidden");
     document.getElementById("normal").classList.add("hidden");
     if (isAndroid) escape(); // Android can jump straight to Chrome
-  } else if (!stay) {
-    // Phones go straight to the right place. Computers stay on this page.
-    if (STORES_LIVE && isIOS) location.replace(APP_STORE);
-    else if (STORES_LIVE && isAndroid) location.replace(PLAY_STORE);
-    else if (!STORES_LIVE && (isIOS || isAndroid)) location.replace(WEB_APP);
   }
+  // Everyone sees this page (Mason, Dec 18): the app buttons lead, the quizzes sit below. No automatic redirect.
 
   // Rotating verses (WEB, word for word)
   var V = [
