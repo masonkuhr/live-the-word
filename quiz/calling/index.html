@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Where do you fit in God's puzzle? · God's Design Audit · Live the Word</title>
-<meta name="description" content="The free God's Design Audit. In 3 minutes, see how God has wired you to serve, what you notice that others pass by, and one step to try this week.">
+<meta name="description" content="The free God's Design Audit. In 3 minutes, see which spiritual gifts sound like you, what you notice that others pass by, and one step to try this week.">
 <meta property="og:title" content="Where do you fit in God's puzzle?">
 <meta property="og:description" content="Free · God's Design Audit · 3 minutes">
 <meta property="og:url" content="https://livethewordapp.com/quiz/calling">
@@ -88,11 +88,11 @@
     <div style="display:flex; justify-content:center"><img class="float" src="/get/dove.png" alt="" style="width:120px"></div>
     <div class="pill rise">God's Design Audit</div>
     <h1 class="serif rise">Where do you fit in God's puzzle?</h1>
-    <div class="rot" aria-hidden="true"><span id="rot" class="serif">Encouraging</span></div>
-    <p class="muted tc">Free, 3 minutes. See how God has wired you to serve, what you notice that others pass by, and one step to try this week. <i>“Now you are the body of Christ, and members individually.”</i> 1 Corinthians 12:27</p>
+    <div class="rot" aria-hidden="true"><span id="rot" class="serif">Apostolic</span></div>
+    <p class="muted tc">Free, 3 minutes. Look at every spiritual gift in Scripture and see which ones sound like you, what you notice that others pass by, and one step to try this week. <i>“Now you are the body of Christ, and members individually.”</i> 1 Corinthians 12:27</p>
     <div class="card shine">
       <div class="label">Your Design Audit shows</div>
-      <div style="font-size:14.5px">✦ Where you seem to come alive serving, with someone in Scripture who served that way</div>
+      <div style="font-size:14.5px">✦ The gifts that sound most like you, with someone in Scripture who had them</div>
       <div style="font-size:14.5px">✦ What you notice that others pass by, and how to carry it to God first</div>
       <div style="font-size:14.5px">✦ One step to try this week, and a prayer</div>
     </div>
@@ -152,11 +152,17 @@
   <section class="screen rise" id="s-result">
     <div class="label">Where you fit</div>
     <h2 class="serif" style="font-size:32px; line-height:1.12" id="r-title"></h2>
-    <p style="font-size:15px" class="muted" id="r-also"></p>
+    <p style="font-size:15px" class="muted" id="r-desc"></p>
     <p class="soft hidden" id="r-saved" style="font-size:13.5px"></p>
     <div id="cta-top"></div>
+    <div class="card hidden" id="r-signin" style="background:#fff3d6; border-color:#e9c97a">
+      <div class="label">Important when you get the app</div>
+      <p style="font-size:15px"><b>Sign in with the same email: <span id="r-signin-email"></span></b>. Your results and path are saved there.</p>
+      <p style="font-size:15px">On iPhone, if you tap <b>Sign in with Apple</b>, choose <b>Share My Email</b>, not Hide My Email. Hide My Email makes a different account.</p>
+    </div>
 
-    <div class="card"><div class="label">In Scripture</div><p class="serif verse" id="r-verse"></p><span class="ref" id="r-vref"></span><div id="r-ex"></div></div>
+    <div class="card"><div class="label">In Scripture</div><p class="serif verse" id="r-verse"></p><span class="ref" id="r-vref"></span><div id="r-ex"></div><p class="soft hidden" id="r-contested" style="font-size:13px; margin-top:6px"></p></div>
+    <div class="card" id="r-also-card"><div class="label">It also sounds like</div><div id="r-also"></div></div>
     <div class="card"><div class="label">What you notice that others pass by</div><p id="r-burden"></p>
       <p style="font-size:15px">Take it to God first. When Nehemiah heard about Jerusalem's broken walls, <i>“I sat down and wept, and mourned several days; and I fasted and prayed before the God of heaven.”</i> <span class="ref">Nehemiah 1:4</span></p>
       <p style="font-size:15px">Then carry it with others: <i>“Bear one another's burdens.”</i> <span class="ref">Galatians 6:2</span></p>
@@ -203,52 +209,82 @@ var ASK = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR
 var FREE = ["AF","BF","BI","CF","TD","CD","ER","ET","GM","GW","KP","LR","MG","MW","ML","MZ","NE","RW","SL","SO","SS","SD","SY","TG","UG","YE","AO","BD","BJ","BT","BO","CV","KH","CM","KM","CG","CI","DJ","EG","SZ","GH","GN","HT","HN","IN","JO","KE","KI","KG","LA","LB","LS","MR","FM","MN","MA","MM","NP","NI","NG","PK","PG","PH","WS","ST","SN","SB","LK","TJ","TZ","TL","TN","UZ","VU","VN","PS","ZM","ZW"];
 
 function o(id, t, s) { return { id: id, t: t, s: s || "" }; }
+function page(n, ids) { return { sec: "What sounds like you · " + n + " of 6", t: "Which of these sound most like you?", multi: 3, note: "Pick up to 3. Go with your gut.", o: ids.map(function (x) { return o(x[0], x[1]); }).concat([o("skip", "None of these really")]) }; }
+// Each statement points to one gift. Two statements per gift, spread over six pages.
 var Q = [
-  { sec: "When you see a need", t: "When you see someone in need, what do you want to do first?", o: [o("enc", "Lift them up with words"), o("teach", "Help them understand what's going on"), o("serve", "Roll up my sleeves and help"), o("give", "Give what's needed"), o("lead", "Get people together to fix it"), o("care", "Sit with them in it"), o("host", "Invite them in")] },
-  { sec: "How people see you", t: "What do people usually come to you for?", multi: 3, o: [o("enc", "Encouragement"), o("teach", "Explaining something, or what the Bible says"), o("serve", "A hand with practical things"), o("give", "Generosity when there's a need"), o("lead", "A plan, or someone to take the lead"), o("care", "Comfort when they're hurting"), o("host", "A place to belong")] },
-  { sec: "What fills you", t: "What gives you energy, even when it's work?", multi: 3, o: [o("enc", "Cheering someone on"), o("teach", "Studying, then explaining it"), o("serve", "Getting things done behind the scenes"), o("give", "Meeting a need with what I have"), o("lead", "Starting and organizing something"), o("care", "Caring for one person at a time"), o("host", "Gathering people around a table")] },
-  { sec: "What fills you", t: "Which thank-you would mean the most to you?", o: [o("enc", "“You always lift me up.”"), o("teach", "“You helped me finally understand.”"), o("serve", "“You were there when we needed a hand.”"), o("give", "“You were so generous.”"), o("lead", "“You got us moving.”"), o("care", "“You made me feel cared for.”"), o("host", "“You made me feel at home.”")] },
-  { sec: "Where you fit", t: "Where are you most at home?", o: [o("front", "Up front, sharing"), o("behind", "Behind the scenes"), o("team", "Leading a team"), o("one", "One on one"), o("table", "Around a table with people")] },
+  page(1, [["apostolic", "I love starting new things where nothing exists yet."], ["teaching", "I love studying the Bible and explaining it clearly."], ["mercy", "I'm drawn to people who are hurting or overlooked."], ["faith", "I trust God for things others think are impossible."], ["creative", "I love creating, with music, art, design or my hands."], ["hospitality", "I love having people in my home or at my table."]]),
+  page(2, [["prophetic", "I often sense what God may be saying in a situation."], ["serving", "I'm happiest doing practical tasks behind the scenes."], ["wisdom", "People come to me for counsel on hard decisions."], ["evangelism", "I look for chances to talk about Jesus with people who don't know Him."], ["discernment", "I can often sense when something isn't right, even if it sounds good."], ["giving", "I love meeting needs with my money or resources."]]),
+  page(3, [["shepherding", "I want to walk with a few people over the long haul as they grow."], ["encouraging", "I naturally build people up when they're discouraged."], ["leading", "People tend to follow me when I take the lead."], ["knowledge", "I love digging deep to understand God's Word and how it fits together."], ["healing", "When I pray for the sick, I have strong faith God can heal."], ["languages", "I pray in a language I didn't learn."]]),
+  page(4, [["apostolic", "I feel drawn to take the gospel to new places or people."], ["mercy", "I'd rather sit with someone in pain than fix it from afar."], ["teaching", "People say they understand Scripture better after I explain it."], ["giving", "I give gladly, even when no one knows."], ["creative", "I want to use my craft to point people to God."], ["discernment", "I notice when teaching is slightly off from Scripture."]]),
+  page(5, [["prophetic", "I feel stirred to call people back to God, even when it's uncomfortable."], ["hospitality", "I make newcomers feel welcome right away."], ["faith", "When others doubt, I keep believing God will move."], ["leading", "I like organizing people and plans to get something done."], ["encouraging", "People tell me my words helped them keep going."], ["languages", "When someone speaks in tongues, I sometimes sense what it means."]]),
+  page(6, [["evangelism", "People far from God open up to me."], ["shepherding", "I notice when someone is drifting and reach out."], ["serving", "I see what needs doing and just do it."], ["wisdom", "I can often see the wise way forward when others are stuck."], ["knowledge", "I often understand a truth that helps others make sense of things."], ["healing", "I've seen God move in power when I prayed for someone."]]),
   { sec: "What you notice", t: "What breaks your heart that others seem to pass by?", multi: 3, o: [o("alone", "People who feel alone"), o("scripture", "People who don't know what the Bible says"), o("practical", "People who need practical help"), o("far", "People far from God"), o("poor", "People in poverty or treated unfairly"), o("families", "Families that are hurting"), o("young", "Young people without direction")] },
-  { sec: "What you've seen", t: "Where have you already seen God use you, even in small ways?", multi: 3, o: [o("enc", "Someone said my words helped them keep going"), o("teach", "Someone understood the Bible better after we talked"), o("serve", "I helped where no one else stepped in"), o("give", "I gave, and it met a real need"), o("lead", "I got something started that others joined"), o("care", "I was there for someone in a hard time"), o("host", "People felt at home because of me")] },
   { sec: "Where you are", t: "Where are you serving right now?", o: [o("church", "In my church"), o("home", "At home, with my family"), o("work", "At work or in my community"), o("notyet", "Not yet"), o("back", "I used to, but stepped back")] },
-  { sec: "Where you are", t: "What holds you back from serving more?", o: [o("unqualified", "I don't feel qualified"), o("hurt", "I got hurt before"), o("time", "I don't have much time"), o("where", "I don't know where to start"), o("unsure", "I'm not sure what I'm good at")] }
+  { sec: "Where you are", t: "What holds you back from serving more?", o: [o("unqualified", "I don't feel qualified"), o("hurt", "I got hurt before"), o("time", "I don't have much time"), o("where", "I don't know where to start"), o("unsure", "I'm not sure what my gifts are")] }
 ];
 var N = Q.length;
 
-// Ways of serving from Romans 12:6-8, 13 and 1 Peter 4:9-11 (World English Bible, word for word, checked against the full passage).
-// Prophecy is left out on purpose: churches disagree about it, and a quiz shouldn't decide that.
-var R = {
-  enc: { name: "encouraging", verse: ["he who exhorts, to his exhorting", "Romans 12:8"],
-    man: { who: "Barnabas", text: "The apostles called him Barnabas, “Son of Encouragement.” When he saw God's grace at work in Antioch, he “exhorted them all, that with purpose of heart they should remain near to the Lord.”", ref: "Acts 4:36; 11:23" },
-    woman: { who: "Elizabeth", text: "When Mary came to her, Elizabeth spoke life over her: “Blessed is she who believed.”", ref: "Luke 1:41–45" },
-    step: ["This week, write or say one specific word of encouragement to someone who's struggling: “exhort one another, and build each other up.”", "1 Thessalonians 5:11"] },
-  teach: { name: "teaching and explaining", verse: ["he who teaches, to his teaching", "Romans 12:7"],
-    man: { who: "Ezra", text: "Ezra “had set his heart to seek Yahweh's law, and to do it, and to teach.”", ref: "Ezra 7:10" },
-    woman: { who: "Priscilla", text: "When Priscilla and Aquila heard Apollos, “they took him aside, and explained to him the way of God more accurately.”", ref: "Acts 18:26" },
+// The gifts named in Ephesians 4:11, Romans 12:6-8, 1 Corinthians 12:8-10, 28 and 1 Peter 4:9-11, plus the Spirit-given
+// craftsmanship of Exodus 31. World English Bible, word for word, checked against the full passage. A quiz can't name
+// anyone's gift, so results always say "it sounds like". Gifts churches understand differently carry a note (contested).
+var G = {
+  apostolic: { name: "apostolic work: pioneering and planting", short: "pioneering and planting (apostolic)", desc: "Sent to start new works, plant churches and take the gospel where it hasn't gone.", verse: ["He gave some to be apostles", "Ephesians 4:11"], contested: true,
+    ex: [{ s: "man", who: "Barnabas and Saul", text: "The Holy Spirit said, “Separate Barnabas and Saul for me, for the work to which I have called them.” The church fasted, prayed and sent them.", ref: "Acts 13:2–3" }, { s: "woman", who: "Junia", text: "Paul greeted Andronicus and Junia, “who are notable among the apostles.”", ref: "Romans 16:7" }],
+    step: ["Ask your leaders where something new needs starting (a group, an outreach, a church plant) and offer to help begin it. Go sent, not alone: the church prayed over Barnabas and Saul and sent them.", "Acts 13:3"] },
+  prophetic: { name: "prophecy", short: "prophecy", desc: "Sensing what God is saying and speaking it to build people up, encourage and comfort them.", verse: ["he who prophesies speaks to men for their edification, exhortation, and consolation", "1 Corinthians 14:3"], contested: true,
+    ex: [{ s: "man", who: "Agabus", text: "Agabus “indicated by the Spirit that there should be a great famine,” and the church sent help ahead of it.", ref: "Acts 11:28–29" }, { s: "woman", who: "Anna", text: "Anna, “a prophetess,” worshiped night and day, and when she saw the child Jesus she “spoke of him to all those who were looking for redemption.”", ref: "Luke 2:36–38" }],
+    step: ["When you sense God may be saying something, pray first. Then share it humbly, to build up, encourage and comfort, and let mature believers weigh it.", "1 Corinthians 14:3"] },
+  evangelism: { name: "evangelism", short: "evangelism", desc: "Sharing the good news of Jesus with people who don't know Him yet.", verse: ["do the work of an evangelist", "2 Timothy 4:5"],
+    ex: [{ s: "man", who: "Philip", text: "Philip “opened his mouth, and beginning from this Scripture, preached to him about Jesus.”", ref: "Acts 8:35" }, { s: "woman", who: "The woman at the well", text: "She went into her town and said, “Come, see a man who told me everything that I did,” and many believed.", ref: "John 4:28–29, 39" }],
+    step: ["Pray for one person far from God by name, and look for a natural way to share what Jesus has done for you this week: “How will they hear without a preacher?”", "Romans 10:14"] },
+  shepherding: { name: "shepherding: caring for people as they grow", short: "shepherding", desc: "Walking with people over time, caring for them and helping them grow.", verse: ["Shepherd the flock of God which is among you", "1 Peter 5:2"],
+    ex: [{ s: "man", who: "Peter", text: "After His resurrection, Jesus told Peter, “Tend my sheep.”", ref: "John 21:16" }, { s: "woman", who: "Lois and Eunice", text: "Timothy's faith “lived first in your grandmother Lois, and your mother Eunice.”", ref: "2 Timothy 1:5" }],
+    step: ["Choose two or three people to check on each week. Pray for them, and ask how they're really doing with God.", "1 Peter 5:2"] },
+  teaching: { name: "teaching", short: "teaching", desc: "Studying God's Word and explaining it so others understand and live it.", verse: ["he who teaches, to his teaching", "Romans 12:7"],
+    ex: [{ s: "man", who: "Ezra", text: "Ezra “had set his heart to seek Yahweh's law, and to do it, and to teach.”", ref: "Ezra 7:10" }, { s: "woman", who: "Priscilla", text: "When Priscilla and Aquila heard Apollos, “they took him aside, and explained to him the way of God more accurately.”", ref: "Acts 18:26" }],
     step: ["Seek it, do it, then teach it. Study one passage this week, live it, and explain it to one person.", "Ezra 7:10"] },
-  serve: { name: "serving and helping", verse: ["service, let's give ourselves to service", "Romans 12:7"],
-    man: { who: "Stephen", text: "When widows were being overlooked, the church chose men “full of the Holy Spirit and of wisdom” to serve. Stephen was named first, “a man full of faith and of the Holy Spirit.”", ref: "Acts 6:3–5" },
-    woman: { who: "Phoebe", text: "Paul called Phoebe “a servant of the assembly” who “has been a helper of many, and of my own self.”", ref: "Romans 16:1–2" },
+  encouraging: { name: "encouragement", short: "encouragement", desc: "Lifting people up and urging them to stay close to God.", verse: ["he who exhorts, to his exhorting", "Romans 12:8"],
+    ex: [{ s: "man", who: "Barnabas", text: "The apostles called him Barnabas, “Son of Encouragement.” In Antioch he “exhorted them all, that with purpose of heart they should remain near to the Lord.”", ref: "Acts 4:36; 11:23" }, { s: "woman", who: "Elizabeth", text: "When Mary came to her, Elizabeth spoke life over her: “Blessed is she who believed.”", ref: "Luke 1:41–45" }],
+    step: ["This week, write or say one specific word of encouragement to someone who's struggling: “exhort one another, and build each other up.”", "1 Thessalonians 5:11"] },
+  serving: { name: "serving and helping", short: "serving and helping", desc: "Seeing practical needs and meeting them, often behind the scenes.", verse: ["service, let's give ourselves to service", "Romans 12:7"],
+    ex: [{ s: "man", who: "Stephen", text: "When widows were being overlooked, the church chose men “full of the Holy Spirit and of wisdom” to serve. Stephen was named first.", ref: "Acts 6:3–5" }, { s: "woman", who: "Phoebe", text: "Paul called Phoebe “a servant of the assembly” who “has been a helper of many, and of my own self.”", ref: "Romans 16:1–2" }],
     step: ["Ask your church or a friend, “What needs doing that no one has time for?” Then do it, “as of the strength which God supplies.”", "1 Peter 4:11"] },
-  give: { name: "giving and providing", verse: ["he who gives, let him do it with generosity", "Romans 12:8"],
-    man: { who: "Joseph of Arimathea", text: "A rich man and a disciple, Joseph asked for Jesus' body and “laid it in his own new tomb.”", ref: "Matthew 27:57–60" },
-    woman: { who: "Joanna and Susanna", text: "Joanna, Susanna “and many others” traveled with Jesus and “served them from their possessions.”", ref: "Luke 8:1–3" },
+  giving: { name: "giving", short: "giving", desc: "Meeting needs generously with what God has given you.", verse: ["he who gives, let him do it with generosity", "Romans 12:8"],
+    ex: [{ s: "man", who: "Joseph of Arimathea", text: "A rich man and a disciple, Joseph asked for Jesus' body and “laid it in his own new tomb.”", ref: "Matthew 27:57–60" }, { s: "woman", who: "Joanna and Susanna", text: "Joanna, Susanna “and many others” traveled with Jesus and “served them from their possessions.”", ref: "Luke 8:1–3" }],
     step: ["Pray about one need you could meet this month, and give gladly: “God loves a cheerful giver.”", "2 Corinthians 9:7"] },
-  lead: { name: "leading and building", verse: ["he who rules, with diligence", "Romans 12:8"],
-    man: { who: "Nehemiah", text: "Nehemiah saw Jerusalem's broken walls and rallied the people: “Come, let's build up the wall.” They answered, “Let's rise up and build.”", ref: "Nehemiah 2:17–18" },
-    woman: { who: "Shallum's daughters", text: "When Jerusalem's wall was rebuilt, Shallum, “he and his daughters, made repairs.”", ref: "Nehemiah 3:12" },
+  leading: { name: "leadership", short: "leadership", desc: "Seeing where people need to go, organizing the work and helping them get there.", verse: ["he who rules, with diligence", "Romans 12:8"],
+    ex: [{ s: "man", who: "Nehemiah", text: "Nehemiah saw Jerusalem's broken walls and rallied the people: “Come, let's build up the wall.” They answered, “Let's rise up and build.”", ref: "Nehemiah 2:17–18" }, { s: "woman", who: "Deborah", text: "Deborah “judged Israel at that time,” and “the children of Israel came up to her for judgment.”", ref: "Judges 4:4–5" }],
     step: ["Gather two or three people around one need and make a simple plan together: “Let's rise up and build.”", "Nehemiah 2:18"] },
-  care: { name: "caring and showing mercy", verse: ["he who shows mercy, with cheerfulness", "Romans 12:8"],
-    man: { who: "Onesiphorus", text: "Paul wrote that Onesiphorus “often refreshed me, and was not ashamed of my chain,” and searched Rome until he found him.", ref: "2 Timothy 1:16–17" },
-    woman: { who: "Dorcas", text: "Dorcas “was full of good works and acts of mercy.” When she died, the widows showed Peter the coats and garments she had made.", ref: "Acts 9:36–39" },
+  mercy: { name: "mercy", short: "mercy", desc: "Drawing near to people who are hurting, and caring for them with kindness.", verse: ["he who shows mercy, with cheerfulness", "Romans 12:8"],
+    ex: [{ s: "man", who: "Onesiphorus", text: "Paul wrote that Onesiphorus “often refreshed me, and was not ashamed of my chain,” and searched Rome until he found him.", ref: "2 Timothy 1:16–17" }, { s: "woman", who: "Dorcas", text: "Dorcas “was full of good works and acts of mercy.” When she died, the widows showed Peter the coats and garments she had made.", ref: "Acts 9:36–39" }],
     step: ["Check on one person who's hurting this week. Sit with them, bring something, or simply listen, the way Onesiphorus “often refreshed” Paul.", "2 Timothy 1:16"] },
-  host: { name: "welcoming", verse: ["given to hospitality", "Romans 12:13"],
-    man: { who: "Gaius", text: "Paul called Gaius “my host and host of the whole assembly.”", ref: "Romans 16:23" },
-    woman: { who: "Lydia", text: "After she was baptized, Lydia urged Paul and his friends, “come into my house and stay.”", ref: "Acts 16:15" },
-    step: ["Invite someone to your table this week, especially someone new or alone: “Be hospitable to one another without grumbling.”", "1 Peter 4:9"] }
+  hospitality: { name: "hospitality", short: "hospitality", desc: "Opening your home and life so people feel welcome and belong.", verse: ["given to hospitality", "Romans 12:13"],
+    ex: [{ s: "man", who: "Gaius", text: "Paul called Gaius “my host and host of the whole assembly.”", ref: "Romans 16:23" }, { s: "woman", who: "Lydia", text: "After she was baptized, Lydia urged Paul and his friends, “come into my house and stay.”", ref: "Acts 16:15" }],
+    step: ["Invite someone to your table this week, especially someone new or alone: “Be hospitable to one another without grumbling.”", "1 Peter 4:9"] },
+  wisdom: { name: "wisdom", short: "wisdom", desc: "Seeing the godly way forward in hard situations, and helping others take it.", verse: ["the word of wisdom", "1 Corinthians 12:8"],
+    ex: [{ s: "man", who: "Solomon", text: "Solomon asked God for “an understanding heart to judge your people, that I may discern between good and evil,” and the request pleased the Lord.", ref: "1 Kings 3:9–10" }, { s: "woman", who: "Abigail", text: "Abigail “was intelligent,” and her counsel stopped David from taking revenge. He said, “Blessed is your discretion.”", ref: "1 Samuel 25:3, 32–33" }],
+    step: ["When someone brings you a hard decision, pray before you answer: “if any of you lacks wisdom, let him ask of God.”", "James 1:5"] },
+  knowledge: { name: "knowledge", short: "knowledge", desc: "Understanding God's truth deeply, and helping others make sense of it.", verse: ["the word of knowledge", "1 Corinthians 12:8"],
+    ex: [{ s: "", who: "Daniel and his friends", text: "“God gave them knowledge and skill in all learning and wisdom.”", ref: "Daniel 1:17" }],
+    step: ["Dig deep into one book of the Bible, and share what you find with someone it would help: “Out of his mouth comes knowledge and understanding.”", "Proverbs 2:6"] },
+  faith: { name: "faith", short: "faith", desc: "Trusting God for great things, and helping others keep believing.", verse: ["to another faith, by the same Spirit", "1 Corinthians 12:9"],
+    ex: [{ s: "man", who: "Abraham", text: "Abraham was “fully assured that what he had promised, he was also able to perform.”", ref: "Romans 4:20–21" }, { s: "woman", who: "The Canaanite woman", text: "She kept asking Jesus to heal her daughter, and He said, “Woman, great is your faith!”", ref: "Matthew 15:22–28" }],
+    step: ["Pray boldly for one thing that seems impossible, and invite others to pray with you: “Without faith it is impossible to be well pleasing to him.”", "Hebrews 11:6"] },
+  healing: { name: "healing and miracles", short: "healing and miracles", desc: "Praying for the sick and seeing God move in power.", verse: ["gifts of healings… workings of miracles", "1 Corinthians 12:9–10"], contested: true,
+    ex: [{ s: "", who: "Peter", text: "Peter told a man lame from birth, “In the name of Jesus Christ of Nazareth, get up and walk!” and took him by the hand.", ref: "Acts 3:6–7" }, { s: "", who: "Paul", text: "“God worked special miracles by the hands of Paul.”", ref: "Acts 19:11" }],
+    step: ["With their permission, pray for someone who is sick, in Jesus' name, and leave the outcome to God: “pray for one another, that you may be healed.”", "James 5:16"] },
+  discernment: { name: "discernment", short: "discernment", desc: "Sensing what is from God and what isn't, and helping protect others.", verse: ["discerning of spirits", "1 Corinthians 12:10"],
+    ex: [{ s: "", who: "Peter", text: "When Simon tried to buy the Spirit's power, Peter saw what was in his heart: “I see that you are in the poison of bitterness.”", ref: "Acts 8:18–23" }],
+    step: ["Before you accept a teaching or a “word,” weigh it against Scripture and pray: “test the spirits, whether they are of God.”", "1 John 4:1"] },
+  languages: { name: "speaking in tongues and interpretation", short: "tongues and interpretation", desc: "Praying or speaking in a language you didn't learn, or giving its meaning to build others up.", verse: ["different kinds of languages; and to another the interpretation of languages", "1 Corinthians 12:10"], contested: true,
+    ex: [{ s: "", who: "The believers at Pentecost", text: "“They were all filled with the Holy Spirit, and began to speak with other languages, as the Spirit gave them the ability to speak.”", ref: "Acts 2:4" }],
+    step: ["Use it to build others up, and pray for interpretation: “let him who speaks in another language pray that he may interpret.”", "1 Corinthians 14:13"] },
+  creative: { name: "creativity and craftsmanship", short: "creativity", desc: "Making beautiful things with skill to serve God and others. It isn't in the New Testament lists, but the Spirit filled Bezalel for it.", verse: ["in all kinds of workmanship", "Exodus 31:3"],
+    ex: [{ s: "man", who: "Bezalel", text: "God said, “I have filled him with the Spirit of God, in wisdom, and in understanding, and in knowledge, and in all kinds of workmanship.”", ref: "Exodus 31:3" }, { s: "woman", who: "The skilled women", text: "“All the women who were wise-hearted spun with their hands” for the tabernacle.", ref: "Exodus 35:25" }],
+    step: ["Offer your craft (music, design, building, art) to serve your church or someone in need this month.", "Exodus 35:25"] }
 };
-var HOME = { front: ["enc", "teach"], behind: ["serve", "give"], team: ["lead"], one: ["care", "enc"], table: ["host"] };
+// Tie-break order: the gifts every church agrees on first, so a tie never defaults to a gift churches understand differently.
+var ORDER = ["encouraging", "serving", "teaching", "giving", "leading", "mercy", "hospitality", "shepherding", "evangelism", "wisdom", "knowledge", "faith", "discernment", "creative", "apostolic", "prophetic", "healing", "languages"];
 var BURDEN = { alone: "people who feel alone", scripture: "people who don't know what the Bible says", practical: "people who need practical help", far: "people far from God", poor: "people in poverty or treated unfairly", families: "families that are hurting", young: "young people without direction" };
 var NOW = { church: "Bring this into what you already do at church.", home: "Start right where you are, at home.", work: "Your work and community count. Start there.", notyet: "You don't need a title to start.", back: "Coming back can start small." };
 var HOLD = {
@@ -258,13 +294,12 @@ var HOLD = {
   where: ["Start with the one step above. You'll learn more by serving than by waiting.", ""],
   unsure: ["That's why you test it: serve, then ask people you trust what they see. “As each has received a gift, employ it in serving one another.”", "1 Peter 4:10"]
 };
+var CONTESTED = ["Churches understand this gift differently. Talk with mature believers in your church, and “Test all things, and hold firmly that which is good.”", "1 Thessalonians 5:21"];
 function score(a) {
-  var p = { enc: 0, teach: 0, serve: 0, give: 0, lead: 0, care: 0, host: 0 };
-  function add(k, n) { if (p[k] !== undefined) p[k] += n; }
-  add(a[0], 2); (a[1] || []).forEach(function (k) { add(k, 1); }); (a[2] || []).forEach(function (k) { add(k, 1); });
-  add(a[3], 2); (HOME[a[4]] || []).forEach(function (k) { add(k, 1); }); (a[6] || []).forEach(function (k) { add(k, 2); });
-  var order = Object.keys(p).sort(function (x, y) { return p[y] - p[x] || ((a[6] || []).indexOf(y) >= 0) - ((a[6] || []).indexOf(x) >= 0) || (y === a[0]) - (x === a[0]); });
-  return order;
+  var p = {}; ORDER.forEach(function (k) { p[k] = 0; });
+  for (var i = 0; i < 6; i++) (a[i] || []).forEach(function (k) { if (p[k] !== undefined) p[k]++; });
+  var top = ORDER.slice().sort(function (x, y) { return p[y] - p[x] || ORDER.indexOf(x) - ORDER.indexOf(y); });
+  return { order: top, pts: p };
 }
 
 var $ = function (id) { return document.getElementById(id); };
@@ -341,31 +376,37 @@ function post(path, body) {
 $("save").onclick = function () {
   var email = $("email").value.trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("email-err").textContent = "Enter a valid email to save your results, or see them without saving."; $("email").focus(); return; }
-  var top = score(answers);
+  var top = score(answers).order;
   var row = { funnel: "calling", email: email, season: top[0], marketing_opt_in: $("mkt-wrap").classList.contains("hidden") ? true : $("mkt").checked, story_consent: false, story: null, country: country, lang: "en",
-    answers: { sex: sex, first: answers[0], come_to_you_for: answers[1], energy: answers[2], thanks: answers[3], home: answers[4], burden: answers[5], seen: answers[6], serving_now: answers[7], held_back: answers[8], second: top[1] } };
+    answers: { sex: sex, p1: answers[0], p2: answers[1], p3: answers[2], p4: answers[3], p5: answers[4], p6: answers[5], burden: answers[6], serving_now: answers[7], held_back: answers[8], top3: top.slice(0, 3) } };
   $("save").disabled = true; reveal();
   var saved = post("/rest/v1/quiz_results", row).then(function () { return true; }, function () { return false; });
   var code = post("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://livethewordapp.com/"), { email: email, create_user: true }).then(function () { return true; }, function () { return false; });
   Promise.all([saved, code]).then(function (res) {
     $("save").disabled = false;
-    var msg = res[0] ? "Saved to your free account." + (res[1] ? " Check " + email + " for a code to sign in to the app." : "") + " In the app, sign in with this same email. Using Apple? Choose \u201cShare My Email\u201d so it finds you." : "We couldn't save it just now, but your results are below.";
+    var msg = res[0] ? "Saved to your free account." + (res[1] ? " Check " + email + " for a code to sign in to the app." : "") + "" : "We couldn't save it just now, but your results are below.";
     $("r-saved").textContent = msg; $("r-saved").classList.remove("hidden");
+    var okSaved = /^Saved/.test(msg); $("r-signin").classList.toggle("hidden", !okSaved); if (okSaved) $("r-signin-email").textContent = email;
   });
 };
 $("nosave").onclick = function () { reveal(); $("r-saved").classList.add("hidden"); };
 
 function reveal() {
-  var top = score(answers), r = R[top[0]], r2 = R[top[1]];
-  $("r-title").textContent = "You seem to come alive " + r.name;
-  $("r-also").textContent = "Also strong: " + r2.name + ".";
-  $("r-verse").textContent = "“\u2026" + r.verse[0] + "”";
-  $("r-vref").textContent = r.verse[1];
-  var ex = sex === "woman" ? [r.woman] : sex === "man" ? [r.man] : [r.man, r.woman];
+  var sc = score(answers), top = sc.order, g = G[top[0]];
+  $("r-title").textContent = "It sounds like you may be gifted in " + g.short;
+  $("r-desc").textContent = g.desc;
+  $("r-verse").textContent = "\u201c" + (/^[a-z]/.test(g.verse[0]) ? "\u2026" : "") + g.verse[0] + "\u201d";
+  $("r-vref").textContent = g.verse[1];
+  var ex = g.ex.filter(function (e) { return !sex || !e.s || e.s === sex; }); if (!ex.length) ex = g.ex;
   $("r-ex").innerHTML = ex.map(function (e) { return '<p style="font-size:15px; margin-top:8px"><b>' + esc(e.who) + '.</b> ' + esc(e.text) + ' <span class="ref">' + esc(e.ref) + '</span></p>'; }).join("");
-  var b = (answers[5] || []).map(function (k) { return BURDEN[k]; }).filter(Boolean);
+  $("r-contested").innerHTML = g.contested ? esc(CONTESTED[0]) + ' <span class="ref">' + CONTESTED[1] + '</span>' : "";
+  $("r-contested").classList.toggle("hidden", !g.contested);
+  var also = top.slice(1, 3).filter(function (k) { return sc.pts[k] > 0; });
+  $("r-also").innerHTML = also.map(function (k) { var x = G[k]; return '<p style="font-size:15px; margin-top:6px"><b>' + esc(x.name.charAt(0).toUpperCase() + x.name.slice(1)) + '.</b> ' + esc(x.desc) + ' <span class="ref">' + esc(x.verse[1]) + '</span>' + (x.contested ? ' <span class="soft" style="font-size:12.5px">(churches understand this gift differently)</span>' : '') + '</p>'; }).join("");
+  $("r-also-card").classList.toggle("hidden", !also.length);
+  var b = (answers[6] || []).map(function (k) { return BURDEN[k]; }).filter(Boolean);
   $("r-burden").textContent = b.length ? "You notice " + (b.length > 1 ? b.slice(0, -1).join(", ") + " and " + b[b.length - 1] : b[0]) + "." : "";
-  $("r-step").innerHTML = esc(r.step[0]) + ' <span class="ref">' + esc(r.step[1]) + '</span>';
+  $("r-step").innerHTML = esc(g.step[0]) + ' <span class="ref">' + esc(g.step[1]) + '</span>';
   var h = HOLD[answers[8]];
   $("r-next").innerHTML = esc((NOW[answers[7]] || "") + " " + (h ? h[0] : "")) + (h && h[1] ? ' <span class="ref">' + esc(h[1]) + '</span>' : "");
   var free = country && FREE.indexOf(country) >= 0;
@@ -386,15 +427,15 @@ function reveal() {
 (function () { var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   $("app").href = ios ? APP_STORE : /Android/i.test(ua) ? PLAY_STORE : "/get"; })();
 $("share").onclick = function () {
-  var r = R[score(answers)[0]];
-  var text = "I seem to come alive " + r.name + ". Where do you fit in God's puzzle?";
+  var g = G[score(answers).order[0]];
+  var text = "It sounds like I may be gifted in " + g.short + ". Where do you fit in God's puzzle?";
   var url = "https://livethewordapp.com/quiz/calling";
   if (navigator.share) navigator.share({ title: "Live the Word", text: text, url: url }).catch(function () {});
   else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast("Copied. Paste it anywhere to share."); });
 };
 
 // Rotating line on the first screen
-var ROT = ["Encouraging", "Teaching", "Serving", "Giving", "Leading", "Caring", "Welcoming"], ri = 0;
+var ROT = ["Apostolic", "Prophetic", "Evangelism", "Shepherding", "Teaching", "Encouragement", "Serving", "Giving", "Leadership", "Mercy", "Hospitality", "Wisdom", "Knowledge", "Faith", "Healing", "Discernment", "Tongues", "Creativity"], ri = 0;
 if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) setInterval(function () { if ($("s-start").classList.contains("on")) { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; } }, 2600);
 
 // Country of this connection (two letters only, from Cloudflare), to show the free ending in free nations.
