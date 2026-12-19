@@ -487,7 +487,7 @@ $("share").onclick = function () {
 
 // Rotating line on the first screen
 var ROT = ["From anxiety toward peace", "From shame toward freedom", "From doubt toward knowing who you are", "From stuck toward your next step", "From silent toward sharing your faith", "From busy toward bearing more fruit"], ri = 0;
-if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) setInterval(function () { if ($("s-start").classList.contains("on")) { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; } }, 2600);
+if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) $("rot").addEventListener("animationiteration", function () { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; }); // change the word only while it is faded out, in step with the animation
 
 // Country of this connection (two letters only, from Cloudflare), to show the free ending in free nations.
 function trace(u) { return fetch(u).then(function (r) { return r.text(); }).then(function (t) { var m = /^loc=([A-Z]{2})$/m.exec(t); return m ? m[1] : null; }); }

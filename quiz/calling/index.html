@@ -219,7 +219,7 @@ var Q = [
   page(5, [["prophetic", "I feel stirred to call people back to God, even when it's uncomfortable."], ["hospitality", "I make newcomers feel welcome right away."], ["faith", "When others doubt, I keep believing God will move."], ["leading", "I like organizing people and plans to get something done."], ["encouraging", "People tell me my words helped them keep going."], ["languages", "When someone speaks in tongues, I sometimes sense what it means."]]),
   page(6, [["evangelism", "People far from God open up to me."], ["shepherding", "I notice when someone is drifting and reach out."], ["serving", "I see what needs doing and just do it."], ["wisdom", "I can often see the wise way forward when others are stuck."], ["knowledge", "I often understand a truth that helps others make sense of things."], ["healing", "I've seen God move in power when I prayed for someone."]]),
   { sec: "What you notice", t: "What breaks your heart that others seem to pass by?", multi: 3, o: [o("alone", "People who feel alone"), o("scripture", "People who don't know what the Bible says"), o("practical", "People who need practical help"), o("far", "People far from God"), o("poor", "People in poverty or treated unfairly"), o("families", "Families that are hurting"), o("young", "Young people without direction")] },
-  { sec: "Where you are", t: "Where are you serving right now?", o: [o("church", "In my church"), o("home", "At home, with my family"), o("work", "At work or in my community"), o("notyet", "Not yet"), o("back", "I used to, but stepped back")] },
+  { sec: "Where you are", t: "Where are you serving right now?", multi: 3, note: "Pick up to 3.", o: [o("church", "In my church"), o("home", "At home, with my family"), o("business", "In the marketplace", "Work, business, entrepreneurship"), o("creative", "In creative spaces", "Music, art, film, design, media"), o("government", "In government or public service", "Politics, military, law, first responders"), o("school", "In education", "School, campus, teaching"), o("health", "In healthcare", "Medicine, nursing, caregiving"), o("community", "In my community", "Neighborhood, nonprofit, missions"), o("notyet", "Not yet"), o("back", "I used to, but stepped back")] },
   { sec: "Where you are", t: "What holds you back from serving more?", o: [o("unqualified", "I don't feel qualified"), o("hurt", "I got hurt before"), o("time", "I don't have much time"), o("where", "I don't know where to start"), o("unsure", "I'm not sure what my gifts are")] }
 ];
 var N = Q.length;
@@ -286,7 +286,7 @@ var G = {
 // Tie-break order: the gifts every church agrees on first, so a tie never defaults to a gift churches understand differently.
 var ORDER = ["encouraging", "serving", "teaching", "giving", "leading", "mercy", "hospitality", "shepherding", "evangelism", "wisdom", "knowledge", "faith", "discernment", "creative", "apostolic", "prophetic", "healing", "languages"];
 var BURDEN = { alone: "people who feel alone", scripture: "people who don't know what the Bible says", practical: "people who need practical help", far: "people far from God", poor: "people in poverty or treated unfairly", families: "families that are hurting", young: "young people without direction" };
-var NOW = { church: "Bring this into what you already do at church.", home: "Start right where you are, at home.", work: "Your work and community count. Start there.", notyet: "You don't need a title to start.", back: "Coming back can start small." };
+var NOW = { church: "Bring this into what you already do at church.", home: "Start right where you are, at home.", work: "Your work and community count. Start there.", business: "Your workplace and business are places to serve. Start there.", creative: "Your music, art or craft can serve others. Start there.", government: "Public service is a place to serve. Start there.", school: "Your school or campus is a place to serve. Start there.", health: "Caring for the sick is a place to serve. Start there.", community: "Your neighborhood and community count. Start there.", notyet: "You don't need a title to start.", back: "Coming back can start small." };
 var HOLD = {
   unqualified: ["You don't have to be qualified. God places each part: “God has set the members, each one of them, in the body, just as he desired.”", "1 Corinthians 12:18"],
   hurt: ["If you were hurt serving before, start small, with people you trust: “Let's not be weary in doing good.”", "Galatians 6:9"],
@@ -294,6 +294,7 @@ var HOLD = {
   where: ["Start with the one step above. You'll learn more by serving than by waiting.", ""],
   unsure: ["That's why you test it: serve, then ask people you trust what they see. “As each has received a gift, employ it in serving one another.”", "1 Peter 4:10"]
 };
+var EXCL = ["skip", "notyet", "back"]; // answers that stand alone
 var CONTESTED = ["Churches understand this gift differently. Talk with mature believers in your church, and “Test all things, and hold firmly that which is good.”", "1 Thessalonians 5:21"];
 function score(a) {
   var p = {}; ORDER.forEach(function (k) { p[k] = 0; });
@@ -332,9 +333,9 @@ function renderQ() {
       if (q.multi) {
         var i = picked.indexOf(op.id);
         if (i >= 0) picked.splice(i, 1);
-        else if (op.id === "skip") picked = ["skip"];
+        else if (EXCL.indexOf(op.id) >= 0) picked = [op.id];
         else {
-          var k = picked.indexOf("skip"); if (k >= 0) picked.splice(k, 1);
+          picked = picked.filter(function (x) { return EXCL.indexOf(x) < 0; });
           if (picked.length >= q.multi) { toast("Pick up to " + q.multi + ". Tap one to unpick it."); return; }
           picked.push(op.id);
         }
@@ -414,7 +415,8 @@ function reveal() {
   $("r-burden").textContent = b.length ? "You notice " + (b.length > 1 ? b.slice(0, -1).join(", ") + " and " + b[b.length - 1] : b[0]) + "." : "";
   $("r-step").innerHTML = esc(g.step[0]) + ' <span class="ref">' + esc(g.step[1]) + '</span>';
   var h = HOLD[answers[8]];
-  $("r-next").innerHTML = esc((NOW[answers[7]] || "") + " " + (h ? h[0] : "")) + (h && h[1] ? ' <span class="ref">' + esc(h[1]) + '</span>' : "");
+  var nowK = [].concat(answers[7] || [])[0];
+  $("r-next").innerHTML = esc((NOW[nowK] || "") + " " + (h ? h[0] : "")) + (h && h[1] ? ' <span class="ref">' + esc(h[1]) + '</span>' : "");
   var free = country && FREE.indexOf(country) >= 0;
   var stores = STORES_LIVE && !free;
   $("cta-paid").classList.toggle("hidden", !stores);
@@ -442,7 +444,7 @@ $("share").onclick = function () {
 
 // Rotating line on the first screen
 var ROT = ["Apostolic", "Prophetic", "Evangelism", "Shepherding", "Teaching", "Encouragement", "Serving", "Giving", "Leadership", "Mercy", "Hospitality", "Wisdom", "Knowledge", "Faith", "Healing", "Discernment", "Tongues", "Creativity"], ri = 0;
-if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) setInterval(function () { if ($("s-start").classList.contains("on")) { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; } }, 2600);
+if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) $("rot").addEventListener("animationiteration", function () { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; }); // change the word only while it is faded out, in step with the animation
 
 // Country of this connection (two letters only, from Cloudflare), to show the free ending in free nations.
 function trace(u) { return fetch(u).then(function (r) { return r.text(); }).then(function (t) { var m = /^loc=([A-Z]{2})$/m.exec(t); return m ? m[1] : null; }); }
