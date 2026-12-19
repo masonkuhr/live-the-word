@@ -428,6 +428,7 @@ $("save").onclick = function () {
     else if (f.saved && f.emailed) msg = "Saved to your free account, and a copy is on its way to " + email + "." + (coded ? " We also sent a code to sign in to the app." : "");
     else if (f.saved) msg = "Saved to your free account." + (coded ? " Check " + email + " for a code to sign in to the app." : " Sign in to the app with " + email + " to find it.");
     else msg = "We couldn't save it just now, but your guide is below.";
+    if (f.saved) msg += " In the app, sign in with this same email. Using Apple? Choose \u201cShare My Email\u201d so your path finds you.";
     $("r-saved").textContent = msg; $("r-saved").classList.remove("hidden");
   });
 };

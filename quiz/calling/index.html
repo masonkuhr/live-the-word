@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where do you fit in God's puzzle? · God's Design Audit · Live the Word</title>
+<meta name="description" content="The free God's Design Audit. In 3 minutes, see how God has wired you to serve, what you notice that others pass by, and one step to try this week.">
+<meta property="og:title" content="Where do you fit in God's puzzle?">
+<meta property="og:description" content="Free · God's Design Audit · 3 minutes">
+<meta property="og:url" content="https://livethewordapp.com/quiz/calling">
+<meta property="og:image" content="https://livethewordapp.com/icon-512.png">
+<meta name="theme-color" content="#f6f0e4">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root { --bg:#f6f0e4; --text:#2a251f; --muted:#5e5549; --soft:#6b6256; --gold:#8a6420; --gold2:#b4852c; --card:#fffbf3; --line:#e2d7c2; --chip:#efe3c8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { min-height: 100vh; display: flex; justify-content: center; overflow-x: hidden; }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  main { position: relative; width: 100%; max-width: 460px; min-height: 100vh; padding: 22px 22px 36px; display: flex; flex-direction: column; gap: 16px; }
+  .orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; }
+  .o1 { top: -70px; left: -90px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(242,213,142,.55), rgba(242,213,142,0) 70%); animation: d1 9s ease-in-out infinite; }
+  .o2 { bottom: 30px; right: -100px; width: 340px; height: 340px; background: radial-gradient(circle, rgba(214,190,140,.45), rgba(214,190,140,0) 70%); animation: d2 11s ease-in-out infinite; }
+  main > * { position: relative; z-index: 1; }
+  @keyframes d1 { 50% { transform: translate(40px, 30px) } } @keyframes d2 { 50% { transform: translate(-36px, -24px) } }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+  @keyframes swap { 0% { opacity: 0; transform: translateY(8px) } 12%,88% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-8px) } }
+  @keyframes sheen { 0% { transform: translateX(-100%) } 100% { transform: translateX(450%) } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(138,100,32,.35) } 50% { box-shadow: 0 0 0 12px rgba(138,100,32,0) } }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  .float { animation: float 4s ease-in-out infinite; } .rise { animation: rise .45s ease-out both; }
+  .top { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .top img { width: 34px; height: auto; }
+  .screen { display: none; flex-direction: column; gap: 14px; flex: 1; }
+  .screen.on { display: flex; }
+  .center { justify-content: center; }
+  .pill { align-self: center; font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); background: var(--chip); border-radius: 999px; padding: 6px 12px; }
+  h1 { margin: 0; font-size: 31px; line-height: 1.12; font-weight: 600; text-align: center; }
+  h2 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; }
+  p { margin: 0; line-height: 1.5; }
+  .muted { color: var(--muted); } .soft { color: var(--soft); font-size: 13px; }
+  .tc { text-align: center; }
+  .rot { height: 30px; display: flex; justify-content: center; overflow: hidden; }
+  .rot span { font-size: 21px; font-style: italic; color: var(--gold); animation: swap 2.6s ease-in-out infinite; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 15px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .card.shine { position: relative; overflow: hidden; }
+  .card.shine::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 80px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); animation: sheen 2.8s ease-in-out infinite; }
+  .label { font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: var(--gold); color: var(--card); font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; }
+  .btn.dark { background: var(--text); } .btn.ghost { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); min-height: 48px; font-size: 15px; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.pulse { animation: pulse 2.2s ease-in-out infinite; }
+  .link { background: none; border: 0; color: var(--soft); font-size: 14px; cursor: pointer; font-family: inherit; padding: 10px 4px; }
+  .link.u { text-decoration: underline; font-size: 13px; }
+  .bar { height: 5px; border-radius: 3px; background: #e7dcc7; overflow: hidden; } .bar i { display: block; height: 5px; background: var(--gold2); transition: width .4s ease; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt { text-align: left; min-height: 58px; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px; font-family: inherit; transition: background .2s, border-color .2s; }
+  .opt b { font-size: 16px; font-weight: 600; } .opt span { font-size: 13px; color: var(--soft); }
+  .opt.pick { background: #f1e2bf; border: 1.5px solid var(--gold); }
+  input[type=email] { width: 100%; height: 52px; border: 1px solid #d9ccb3; border-radius: 14px; background: var(--card); padding: 0 16px; font-size: 16px; font-family: inherit; color: var(--text); }
+  .check { display: flex; gap: 9px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: var(--soft); }
+  .check input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--gold); flex: none; }
+  .err { color: #a3332d; font-size: 13px; min-height: 18px; }
+  .ring { position: relative; width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; align-self: center; }
+  .ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #e7dcc7; border-top-color: var(--gold); animation: spin 1.4s linear infinite; }
+  .ring img { width: 74px; }
+  .verse { font-size: 18px; line-height: 1.45; font-style: italic; }
+  .ref { font-size: 13px; font-weight: 600; color: var(--gold); }
+  .ins { display: flex; flex-direction: column; gap: 10px; } .ins p { font-size: 15px; } .ins small { display: block; color: var(--gold); font-weight: 600; font-size: 12.5px; margin-top: 2px; }
+  ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; } ol.steps li { font-size: 15px; line-height: 1.5; } ol.steps small { color: var(--gold); font-weight: 600; font-size: 12.5px; }
+  .stores { display: flex; gap: 8px; }
+  .store { flex: 1; height: 56px; border-radius: 14px; background: var(--text); color: var(--card); text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .store span { font-size: 10.5px; opacity: .8; } .store strong { font-size: 16px; }
+  .hidden { display: none !important; }
+  #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--card); padding: 11px 18px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; z-index: 9; pointer-events: none; }
+  #toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+<main>
+  <div class="top"><img src="/get/dove.png" alt=""><span>Live the Word</span></div>
+
+  <!-- START -->
+  <section class="screen on center" id="s-start">
+    <div style="display:flex; justify-content:center"><img class="float" src="/get/dove.png" alt="" style="width:120px"></div>
+    <div class="pill rise">God's Design Audit</div>
+    <h1 class="serif rise">Where do you fit in God's puzzle?</h1>
+    <div class="rot" aria-hidden="true"><span id="rot" class="serif">Encouraging</span></div>
+    <p class="muted tc">Free, 3 minutes. See how God has wired you to serve, what you notice that others pass by, and one step to try this week. <i>“Now you are the body of Christ, and members individually.”</i> 1 Corinthians 12:27</p>
+    <div class="card shine">
+      <div class="label">Your Design Audit shows</div>
+      <div style="font-size:14.5px">✦ Where you seem to come alive serving, with someone in Scripture who served that way</div>
+      <div style="font-size:14.5px">✦ What you notice that others pass by, and how to carry it to God first</div>
+      <div style="font-size:14.5px">✦ One step to try this week, and a prayer</div>
+    </div>
+    <button class="btn pulse" id="begin" style="font-size:16px; padding:10px 18px; line-height:1.25">Show me where I fit</button>
+    <p class="soft tc">Free · 3 minutes · Private</p>
+  </section>
+
+  <!-- MAN OR WOMAN -->
+  <section class="screen center rise" id="s-sex">
+    <div class="label tc">Before we start</div>
+    <h2 class="serif tc">Are you a man or a woman?</h2>
+    <p class="muted tc">For an even more personal guide. We'll show you someone in Scripture who served the way you're wired.</p>
+    <div class="opts"><button class="opt" id="sex-m"><b>Man</b></button><button class="opt" id="sex-w"><b>Woman</b></button></div>
+    <button class="link u" id="sex-skip" style="align-self:center">Skip</button>
+  </section>
+
+  <!-- QUESTION -->
+  <section class="screen" id="s-q">
+    <div style="display:flex; flex-direction:column; gap:8px">
+      <div class="label" id="q-sec"></div>
+      <div class="bar"><i id="q-bar" style="width:0"></i></div>
+    </div>
+    <h2 class="serif" id="q-title"></h2>
+    <p class="soft hidden" id="q-note" style="margin-top:-6px"></p>
+    <div class="opts" id="q-opts"></div>
+    <div id="q-multi" class="hidden" style="display:flex; flex-direction:column; gap:8px">
+      <p class="soft tc" id="q-count">Pick up to 3</p>
+      <button class="btn" id="q-next" disabled>Continue</button>
+    </div>
+    <button class="link" id="back" style="align-self:flex-start; margin-top:auto">Back</button>
+  </section>
+
+  <!-- EMAIL -->
+  <section class="screen center rise" id="s-email">
+    <div class="bar"><i style="width:100%"></i></div>
+    <div style="display:flex; justify-content:center"><img class="float" src="/get/dove.png" alt="" style="width:96px"></div>
+    <h2 class="serif tc" style="font-size:30px">Your Design Audit is ready</h2>
+    <p class="muted tc">Enter your email to see your results now and save them to your free Live the Word account.</p>
+    <label for="email" style="font-size:14px; font-weight:600">Email</label>
+    <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" style="margin-top:-8px">
+    <div class="err" id="email-err" role="alert"></div>
+    <label class="check hidden" id="story-wrap"><input type="checkbox" id="story-ok"> Save my answer to "What have you walked through?" to help shape my path. It's never shown to anyone.</label>
+    <label class="check hidden" id="mkt-wrap"><input type="checkbox" id="mkt"> Yes, send me ways to serve, Bible study invites and encouragement. Unsubscribe any time.</label>
+    <button class="btn" id="save">Show my guide</button>
+    <p class="soft tc" id="email-note">We'll email you your guide and a code to sign in, then next steps for your season, Bible study invites and encouragement. Unsubscribe any time. This creates your free account, no password needed. See our <a href="/privacy" style="color:var(--gold)">Privacy Policy</a>.</p>
+    <button class="link u" id="nosave">See my guide without saving it</button>
+  </section>
+
+  <!-- LOADING -->
+  <section class="screen center" id="s-load" style="align-items:center; text-align:center">
+    <div class="ring"><img class="float" src="/get/dove.png" alt=""></div>
+    <p class="serif" style="font-size:22px; font-weight:600">Finding your season…</p>
+    <p class="soft" style="font-size:14px">Reading your answers alongside Scripture</p>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen rise" id="s-result">
+    <div class="label">Where you fit</div>
+    <h2 class="serif" style="font-size:32px; line-height:1.12" id="r-title"></h2>
+    <p style="font-size:15px" class="muted" id="r-also"></p>
+    <p class="soft hidden" id="r-saved" style="font-size:13.5px"></p>
+    <div id="cta-top"></div>
+
+    <div class="card"><div class="label">In Scripture</div><p class="serif verse" id="r-verse"></p><span class="ref" id="r-vref"></span><div id="r-ex"></div></div>
+    <div class="card"><div class="label">What you notice that others pass by</div><p id="r-burden"></p>
+      <p style="font-size:15px">Take it to God first. When Nehemiah heard about Jerusalem's broken walls, <i>“I sat down and wept, and mourned several days; and I fasted and prayed before the God of heaven.”</i> <span class="ref">Nehemiah 1:4</span></p>
+      <p style="font-size:15px">Then carry it with others: <i>“Bear one another's burdens.”</i> <span class="ref">Galatians 6:2</span></p>
+      <p class="soft" style="font-size:13px">A burden isn't automatically your calling. Pray over it, then test it by serving with others.</p></div>
+    <div class="card"><div class="label">One step to try this week</div><p id="r-step"></p><p id="r-next" style="font-size:15px"></p></div>
+    <div class="card"><div class="label">Pray this today</div><p class="serif verse" style="font-size:17px">Father, thank You for making me part of Your body. Show me where You want me to serve, and give me the strength You supply. Help me do it all in love. In Jesus' name, amen.</p></div>
+    <div class="card"><div class="label">Test it with others</div><p style="font-size:15px">A quiz can't name your gift. The Spirit gives gifts to each one “as he desires,” and they're confirmed as you serve. <span class="ref">1 Corinthians 12:11</span> So try the step, then ask people you trust what they see in you.</p></div>
+    <div class="card" style="background:#fff8ea">
+      <div class="label">Your path: The Love Chapter · your first verse</div>
+      <p style="font-size:14.5px" class="muted">Paul follows the gifts with love: <i>“I show a most excellent way to you.”</i> <span class="ref">1 Corinthians 12:31</span></p>
+      <p class="serif verse">“Love is patient and is kind. Love doesn't envy. Love doesn't brag, is not proud,”</p>
+      <span class="ref">1 Corinthians 13:4 (WEB)</span>
+    </div>
+    <div class="card">
+      <div class="label">Your first 3 steps in the app</div>
+      <ol class="steps"><li>Open <b>Paths</b> and choose <b>The Love Chapter</b>. It's free.</li><li>Learn <b>1 Corinthians 13:4</b> today. About 5 minutes.</li><li>Go to <b>Group</b>, start a prayer group and invite one friend to serve with you.</li></ol>
+    </div>
+
+    <div id="cta-paid" class="hidden" style="display:flex; flex-direction:column; gap:10px">
+      <a class="btn dark" id="app" href="/get">Start your path free in the app</a>
+    </div>
+    <div id="cta-web" class="hidden" style="display:flex; flex-direction:column; gap:10px">
+      <a class="btn dark" href="/">Start your path now, free</a>
+      <p class="soft tc" id="cta-web-note">Free to start. Works right here in your browser, no download needed.</p>
+    </div>
+
+    <p class="soft tc">Free to start · 15 paths free, always · No ads, ever</p>
+    <div style="display:flex; justify-content:center; gap:18px"><button class="link u" id="share">Share my season</button><button class="link u" id="restart">Start over</button></div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+// LAUNCH SWITCH: turn STORES_LIVE on when the apps are released (Dec 19), same as /get.
+var STORES_LIVE = false;
+// WOMEN_LIVE: ask "man or woman" first and show a woman from Scripture to women. Off until Mason approves the wording.
+var WOMEN_LIVE = true;
+var APP_STORE = "https://apps.apple.com/app/id6844263885";
+var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.godcreations.livetheword";
+var SUPABASE_URL = "https://npgjqtqdvwtkgxmuppfv.supabase.co";
+var SUPABASE_KEY = "sb_publishable_L99wOYDyGsMpA7AHfgM1gw_sXEdnebe"; // public key; row-level security protects the data
+// Where the law asks for a ticked box before any updates (EU/EEA, UK, Switzerland, Canada, Australia). Keep in step with lib/content.ts.
+var ASK = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH", "CA", "AU"];
+var FREE = ["AF","BF","BI","CF","TD","CD","ER","ET","GM","GW","KP","LR","MG","MW","ML","MZ","NE","RW","SL","SO","SS","SD","SY","TG","UG","YE","AO","BD","BJ","BT","BO","CV","KH","CM","KM","CG","CI","DJ","EG","SZ","GH","GN","HT","HN","IN","JO","KE","KI","KG","LA","LB","LS","MR","FM","MN","MA","MM","NP","NI","NG","PK","PG","PH","WS","ST","SN","SB","LK","TJ","TZ","TL","TN","UZ","VU","VN","PS","ZM","ZW"];
+
+function o(id, t, s) { return { id: id, t: t, s: s || "" }; }
+var Q = [
+  { sec: "When you see a need", t: "When you see someone in need, what do you want to do first?", o: [o("enc", "Lift them up with words"), o("teach", "Help them understand what's going on"), o("serve", "Roll up my sleeves and help"), o("give", "Give what's needed"), o("lead", "Get people together to fix it"), o("care", "Sit with them in it"), o("host", "Invite them in")] },
+  { sec: "How people see you", t: "What do people usually come to you for?", multi: 3, o: [o("enc", "Encouragement"), o("teach", "Explaining something, or what the Bible says"), o("serve", "A hand with practical things"), o("give", "Generosity when there's a need"), o("lead", "A plan, or someone to take the lead"), o("care", "Comfort when they're hurting"), o("host", "A place to belong")] },
+  { sec: "What fills you", t: "What gives you energy, even when it's work?", multi: 3, o: [o("enc", "Cheering someone on"), o("teach", "Studying, then explaining it"), o("serve", "Getting things done behind the scenes"), o("give", "Meeting a need with what I have"), o("lead", "Starting and organizing something"), o("care", "Caring for one person at a time"), o("host", "Gathering people around a table")] },
+  { sec: "What fills you", t: "Which thank-you would mean the most to you?", o: [o("enc", "“You always lift me up.”"), o("teach", "“You helped me finally understand.”"), o("serve", "“You were there when we needed a hand.”"), o("give", "“You were so generous.”"), o("lead", "“You got us moving.”"), o("care", "“You made me feel cared for.”"), o("host", "“You made me feel at home.”")] },
+  { sec: "Where you fit", t: "Where are you most at home?", o: [o("front", "Up front, sharing"), o("behind", "Behind the scenes"), o("team", "Leading a team"), o("one", "One on one"), o("table", "Around a table with people")] },
+  { sec: "What you notice", t: "What breaks your heart that others seem to pass by?", multi: 3, o: [o("alone", "People who feel alone"), o("scripture", "People who don't know what the Bible says"), o("practical", "People who need practical help"), o("far", "People far from God"), o("poor", "People in poverty or treated unfairly"), o("families", "Families that are hurting"), o("young", "Young people without direction")] },
+  { sec: "What you've seen", t: "Where have you already seen God use you, even in small ways?", multi: 3, o: [o("enc", "Someone said my words helped them keep going"), o("teach", "Someone understood the Bible better after we talked"), o("serve", "I helped where no one else stepped in"), o("give", "I gave, and it met a real need"), o("lead", "I got something started that others joined"), o("care", "I was there for someone in a hard time"), o("host", "People felt at home because of me")] },
+  { sec: "Where you are", t: "Where are you serving right now?", o: [o("church", "In my church"), o("home", "At home, with my family"), o("work", "At work or in my community"), o("notyet", "Not yet"), o("back", "I used to, but stepped back")] },
+  { sec: "Where you are", t: "What holds you back from serving more?", o: [o("unqualified", "I don't feel qualified"), o("hurt", "I got hurt before"), o("time", "I don't have much time"), o("where", "I don't know where to start"), o("unsure", "I'm not sure what I'm good at")] }
+];
+var N = Q.length;
+
+// Ways of serving from Romans 12:6-8, 13 and 1 Peter 4:9-11 (World English Bible, word for word, checked against the full passage).
+// Prophecy is left out on purpose: churches disagree about it, and a quiz shouldn't decide that.
+var R = {
+  enc: { name: "encouraging", verse: ["he who exhorts, to his exhorting", "Romans 12:8"],
+    man: { who: "Barnabas", text: "The apostles called him Barnabas, “Son of Encouragement.” When he saw God's grace at work in Antioch, he “exhorted them all, that with purpose of heart they should remain near to the Lord.”", ref: "Acts 4:36; 11:23" },
+    woman: { who: "Elizabeth", text: "When Mary came to her, Elizabeth spoke life over her: “Blessed is she who believed.”", ref: "Luke 1:41–45" },
+    step: ["This week, write or say one specific word of encouragement to someone who's struggling: “exhort one another, and build each other up.”", "1 Thessalonians 5:11"] },
+  teach: { name: "teaching and explaining", verse: ["he who teaches, to his teaching", "Romans 12:7"],
+    man: { who: "Ezra", text: "Ezra “had set his heart to seek Yahweh's law, and to do it, and to teach.”", ref: "Ezra 7:10" },
+    woman: { who: "Priscilla", text: "When Priscilla and Aquila heard Apollos, “they took him aside, and explained to him the way of God more accurately.”", ref: "Acts 18:26" },
+    step: ["Seek it, do it, then teach it. Study one passage this week, live it, and explain it to one person.", "Ezra 7:10"] },
+  serve: { name: "serving and helping", verse: ["service, let's give ourselves to service", "Romans 12:7"],
+    man: { who: "Stephen", text: "When widows were being overlooked, the church chose men “full of the Holy Spirit and of wisdom” to serve. Stephen was named first, “a man full of faith and of the Holy Spirit.”", ref: "Acts 6:3–5" },
+    woman: { who: "Phoebe", text: "Paul called Phoebe “a servant of the assembly” who “has been a helper of many, and of my own self.”", ref: "Romans 16:1–2" },
+    step: ["Ask your church or a friend, “What needs doing that no one has time for?” Then do it, “as of the strength which God supplies.”", "1 Peter 4:11"] },
+  give: { name: "giving and providing", verse: ["he who gives, let him do it with generosity", "Romans 12:8"],
+    man: { who: "Joseph of Arimathea", text: "A rich man and a disciple, Joseph asked for Jesus' body and “laid it in his own new tomb.”", ref: "Matthew 27:57–60" },
+    woman: { who: "Joanna and Susanna", text: "Joanna, Susanna “and many others” traveled with Jesus and “served them from their possessions.”", ref: "Luke 8:1–3" },
+    step: ["Pray about one need you could meet this month, and give gladly: “God loves a cheerful giver.”", "2 Corinthians 9:7"] },
+  lead: { name: "leading and building", verse: ["he who rules, with diligence", "Romans 12:8"],
+    man: { who: "Nehemiah", text: "Nehemiah saw Jerusalem's broken walls and rallied the people: “Come, let's build up the wall.” They answered, “Let's rise up and build.”", ref: "Nehemiah 2:17–18" },
+    woman: { who: "Shallum's daughters", text: "When Jerusalem's wall was rebuilt, Shallum, “he and his daughters, made repairs.”", ref: "Nehemiah 3:12" },
+    step: ["Gather two or three people around one need and make a simple plan together: “Let's rise up and build.”", "Nehemiah 2:18"] },
+  care: { name: "caring and showing mercy", verse: ["he who shows mercy, with cheerfulness", "Romans 12:8"],
+    man: { who: "Onesiphorus", text: "Paul wrote that Onesiphorus “often refreshed me, and was not ashamed of my chain,” and searched Rome until he found him.", ref: "2 Timothy 1:16–17" },
+    woman: { who: "Dorcas", text: "Dorcas “was full of good works and acts of mercy.” When she died, the widows showed Peter the coats and garments she had made.", ref: "Acts 9:36–39" },
+    step: ["Check on one person who's hurting this week. Sit with them, bring something, or simply listen, the way Onesiphorus “often refreshed” Paul.", "2 Timothy 1:16"] },
+  host: { name: "welcoming", verse: ["given to hospitality", "Romans 12:13"],
+    man: { who: "Gaius", text: "Paul called Gaius “my host and host of the whole assembly.”", ref: "Romans 16:23" },
+    woman: { who: "Lydia", text: "After she was baptized, Lydia urged Paul and his friends, “come into my house and stay.”", ref: "Acts 16:15" },
+    step: ["Invite someone to your table this week, especially someone new or alone: “Be hospitable to one another without grumbling.”", "1 Peter 4:9"] }
+};
+var HOME = { front: ["enc", "teach"], behind: ["serve", "give"], team: ["lead"], one: ["care", "enc"], table: ["host"] };
+var BURDEN = { alone: "people who feel alone", scripture: "people who don't know what the Bible says", practical: "people who need practical help", far: "people far from God", poor: "people in poverty or treated unfairly", families: "families that are hurting", young: "young people without direction" };
+var NOW = { church: "Bring this into what you already do at church.", home: "Start right where you are, at home.", work: "Your work and community count. Start there.", notyet: "You don't need a title to start.", back: "Coming back can start small." };
+var HOLD = {
+  unqualified: ["You don't have to be qualified. God places each part: “God has set the members, each one of them, in the body, just as he desired.”", "1 Corinthians 12:18"],
+  hurt: ["If you were hurt serving before, start small, with people you trust: “Let's not be weary in doing good.”", "Galatians 6:9"],
+  time: ["Start with one small thing this month. Faithful in small things still counts.", ""],
+  where: ["Start with the one step above. You'll learn more by serving than by waiting.", ""],
+  unsure: ["That's why you test it: serve, then ask people you trust what they see. “As each has received a gift, employ it in serving one another.”", "1 Peter 4:10"]
+};
+function score(a) {
+  var p = { enc: 0, teach: 0, serve: 0, give: 0, lead: 0, care: 0, host: 0 };
+  function add(k, n) { if (p[k] !== undefined) p[k] += n; }
+  add(a[0], 2); (a[1] || []).forEach(function (k) { add(k, 1); }); (a[2] || []).forEach(function (k) { add(k, 1); });
+  add(a[3], 2); (HOME[a[4]] || []).forEach(function (k) { add(k, 1); }); (a[6] || []).forEach(function (k) { add(k, 2); });
+  var order = Object.keys(p).sort(function (x, y) { return p[y] - p[x] || ((a[6] || []).indexOf(y) >= 0) - ((a[6] || []).indexOf(x) >= 0) || (y === a[0]) - (x === a[0]); });
+  return order;
+}
+
+var $ = function (id) { return document.getElementById(id); };
+var step = 0, answers = [], busy = false, country = null;
+function show(id) { ["s-start", "s-sex", "s-q", "s-email", "s-load", "s-result"].forEach(function (s) { $(s).classList.toggle("on", s === id); }); window.scrollTo(0, 0); }
+function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2400); }
+
+function renderQ() {
+  var q = Q[step - 1];
+  $("q-sec").textContent = q.sec + " · " + step + " of " + N;
+  $("q-bar").style.width = (step / N * 100) + "%";
+  $("q-title").textContent = q.t;
+  $("q-note").textContent = q.note || ""; $("q-note").classList.toggle("hidden", !q.note);
+  $("q-opts").innerHTML = "";
+  var picked = q.multi ? (Array.isArray(answers[step - 1]) ? answers[step - 1].slice() : []) : null;
+  $("q-multi").classList.toggle("hidden", !q.multi);
+  function sync() {
+    if (!q.multi) return;
+    $("q-count").textContent = picked.length ? picked.length + " of " + q.multi + " picked" : "Pick up to " + q.multi;
+    $("q-next").disabled = !picked.length;
+  }
+  q.o.forEach(function (op) {
+    var b = document.createElement("button");
+    var on = q.multi ? picked.indexOf(op.id) >= 0 : answers[step - 1] === op.id;
+    b.className = "opt rise" + (on ? " pick" : "");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.innerHTML = "<b>" + esc(op.t) + "</b>" + (op.s ? "<span>" + esc(op.s) + "</span>" : "");
+    b.onclick = function () {
+      if (q.multi) {
+        var i = picked.indexOf(op.id);
+        if (i >= 0) picked.splice(i, 1);
+        else if (op.id === "skip") picked = ["skip"];
+        else {
+          var k = picked.indexOf("skip"); if (k >= 0) picked.splice(k, 1);
+          if (picked.length >= q.multi) { toast("Pick up to " + q.multi + ". Tap one to unpick it."); return; }
+          picked.push(op.id);
+        }
+        Array.prototype.forEach.call($("q-opts").children, function (el, j) { var p = picked.indexOf(q.o[j].id) >= 0; el.classList.toggle("pick", p); el.setAttribute("aria-pressed", p ? "true" : "false"); });
+        answers[step - 1] = picked.slice(); sync(); return;
+      }
+      if (busy) return; busy = true; b.classList.add("pick");
+      setTimeout(function () { answers[step - 1] = op.id; busy = false; next(); }, 300);
+    };
+    $("q-opts").appendChild(b);
+  });
+  sync();
+}
+$("q-next").onclick = function () { if (Array.isArray(answers[step - 1]) && answers[step - 1].length) next(); };
+function next() {
+  if (step < N) { step++; renderQ(); show("s-q"); return; }
+  var walked = false;
+  $("story-wrap").classList.toggle("hidden", !walked);
+  var ask = !country || ASK.indexOf(country) >= 0; // unknown country: ask, to be safe
+  $("mkt-wrap").classList.toggle("hidden", !ask);
+  $("email-note").innerHTML = ask
+    ? "We'll send a code to sign in. This creates your free account, no password needed. See our <a href=\"/privacy\" style=\"color:var(--gold)\">Privacy Policy</a>."
+    : "We'll send a code to sign in, then ways to serve, Bible study invites and encouragement. Unsubscribe any time. This creates your free account, no password needed. See our <a href=\"/privacy\" style=\"color:var(--gold)\">Privacy Policy</a>.";
+  show("s-email"); setTimeout(function () { $("email").focus(); }, 50);
+}
+var sex = null;
+$("begin").onclick = function () { step = 0; answers = []; sex = null; if (WOMEN_LIVE) show("s-sex"); else next(); };
+$("sex-m").onclick = function () { sex = "man"; next(); };
+$("sex-w").onclick = function () { sex = "woman"; next(); };
+$("sex-skip").onclick = function () { sex = null; next(); };
+$("back").onclick = function () { if (step > 1) { step--; renderQ(); } else { step = 0; show(WOMEN_LIVE ? "s-sex" : "s-start"); } };
+$("restart").onclick = function () { step = 0; answers = []; $("email").value = ""; show("s-start"); };
+$("email").oninput = function () { $("email-err").textContent = ""; };
+
+function post(path, body) {
+  return fetch(SUPABASE_URL + path, { method: "POST", headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(body) })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
+}
+$("save").onclick = function () {
+  var email = $("email").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("email-err").textContent = "Enter a valid email to save your results, or see them without saving."; $("email").focus(); return; }
+  var top = score(answers);
+  var row = { funnel: "calling", email: email, season: top[0], marketing_opt_in: $("mkt-wrap").classList.contains("hidden") ? true : $("mkt").checked, story_consent: false, story: null, country: country, lang: "en",
+    answers: { sex: sex, first: answers[0], come_to_you_for: answers[1], energy: answers[2], thanks: answers[3], home: answers[4], burden: answers[5], seen: answers[6], serving_now: answers[7], held_back: answers[8], second: top[1] } };
+  $("save").disabled = true; reveal();
+  var saved = post("/rest/v1/quiz_results", row).then(function () { return true; }, function () { return false; });
+  var code = post("/auth/v1/otp?redirect_to=" + encodeURIComponent("https://livethewordapp.com/"), { email: email, create_user: true }).then(function () { return true; }, function () { return false; });
+  Promise.all([saved, code]).then(function (res) {
+    $("save").disabled = false;
+    var msg = res[0] ? "Saved to your free account." + (res[1] ? " Check " + email + " for a code to sign in to the app." : "") + " In the app, sign in with this same email. Using Apple? Choose \u201cShare My Email\u201d so it finds you." : "We couldn't save it just now, but your results are below.";
+    $("r-saved").textContent = msg; $("r-saved").classList.remove("hidden");
+  });
+};
+$("nosave").onclick = function () { reveal(); $("r-saved").classList.add("hidden"); };
+
+function reveal() {
+  var top = score(answers), r = R[top[0]], r2 = R[top[1]];
+  $("r-title").textContent = "You seem to come alive " + r.name;
+  $("r-also").textContent = "Also strong: " + r2.name + ".";
+  $("r-verse").textContent = "“\u2026" + r.verse[0] + "”";
+  $("r-vref").textContent = r.verse[1];
+  var ex = sex === "woman" ? [r.woman] : sex === "man" ? [r.man] : [r.man, r.woman];
+  $("r-ex").innerHTML = ex.map(function (e) { return '<p style="font-size:15px; margin-top:8px"><b>' + esc(e.who) + '.</b> ' + esc(e.text) + ' <span class="ref">' + esc(e.ref) + '</span></p>'; }).join("");
+  var b = (answers[5] || []).map(function (k) { return BURDEN[k]; }).filter(Boolean);
+  $("r-burden").textContent = b.length ? "You notice " + (b.length > 1 ? b.slice(0, -1).join(", ") + " and " + b[b.length - 1] : b[0]) + "." : "";
+  $("r-step").innerHTML = esc(r.step[0]) + ' <span class="ref">' + esc(r.step[1]) + '</span>';
+  var h = HOLD[answers[8]];
+  $("r-next").innerHTML = esc((NOW[answers[7]] || "") + " " + (h ? h[0] : "")) + (h && h[1] ? ' <span class="ref">' + esc(h[1]) + '</span>' : "");
+  var free = country && FREE.indexOf(country) >= 0;
+  var stores = STORES_LIVE && !free;
+  $("cta-paid").classList.toggle("hidden", !stores);
+  $("cta-web").classList.toggle("hidden", stores);
+  if ($("cta-web-note")) $("cta-web-note").textContent = free ? "Everything is free in your country. Works right here in your browser, no download needed." : "Free to start. Works right here in your browser, no download needed.";
+  // The main button also sits right under the season, so nobody has to scroll to find it.
+  var top = $("cta-top"); top.innerHTML = "";
+  var main = (stores ? $("cta-paid") : $("cta-web")).cloneNode(true);
+  main.removeAttribute("id"); main.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+  var note = main.querySelector("p"); if (note) note.remove();
+  top.appendChild(main);
+  show("s-load");
+  setTimeout(function () { show("s-result"); }, 1700);
+}
+// One ask: one button, to the right store for this device (a computer goes to /get, which shows a QR code).
+(function () { var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  $("app").href = ios ? APP_STORE : /Android/i.test(ua) ? PLAY_STORE : "/get"; })();
+$("share").onclick = function () {
+  var r = R[score(answers)[0]];
+  var text = "I seem to come alive " + r.name + ". Where do you fit in God's puzzle?";
+  var url = "https://livethewordapp.com/quiz/calling";
+  if (navigator.share) navigator.share({ title: "Live the Word", text: text, url: url }).catch(function () {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast("Copied. Paste it anywhere to share."); });
+};
+
+// Rotating line on the first screen
+var ROT = ["Encouraging", "Teaching", "Serving", "Giving", "Leading", "Caring", "Welcoming"], ri = 0;
+if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) setInterval(function () { if ($("s-start").classList.contains("on")) { ri = (ri + 1) % ROT.length; $("rot").textContent = ROT[ri]; } }, 2600);
+
+// Country of this connection (two letters only, from Cloudflare), to show the free ending in free nations.
+function trace(u) { return fetch(u).then(function (r) { return r.text(); }).then(function (t) { var m = /^loc=([A-Z]{2})$/m.exec(t); return m ? m[1] : null; }); }
+trace("https://www.cloudflare.com/cdn-cgi/trace").catch(function () { return trace("https://1.1.1.1/cdn-cgi/trace"); }).then(function (c) { country = c; }, function () {});
+</script>
+</body>
+</html>
