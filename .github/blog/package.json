@@ -1,0 +1,6 @@
+{
+  "name": "live-the-word-blog",
+  "private": true,
+  "type": "module",
+  "dependencies": { "sanitize-html": "^2.17.0" }
+}

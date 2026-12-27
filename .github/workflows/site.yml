@@ -1,0 +1,67 @@
+# Puts livethewordapp.com live: this repo's files plus the blog, built from HeyCatch.
+# Runs on every push, and checks HeyCatch for new or changed articles every 15 minutes.
+# Needs: Settings > Pages > Source = GitHub Actions, and the Actions secret HEYCATCH_API_KEY.
+name: Site and blog
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v6
+        with:
+          path: .saved/articles.json
+          key: blog-articles-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: blog-articles-
+      - run: npm ci --prefix .github/blog --no-audit --no-fund
+      - name: Copy the site
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          tar --exclude=./.git --exclude=./.github --exclude=./.saved --exclude=./README.md -cf - . | tar -xf - -C "$RUNNER_TEMP/site"
+      - name: Build the blog
+        id: blog
+        env:
+          HEYCATCH_API_KEY: ${{ secrets.HEYCATCH_API_KEY }}
+        run: node .github/blog/build.mjs "$RUNNER_TEMP/site" .saved/articles.json
+      # Packed by hand so hidden files (.nojekyll, .well-known) are kept.
+      - name: Pack
+        if: github.event_name != 'schedule' || steps.blog.outputs.changed == 'true'
+        run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C "$RUNNER_TEMP/site" .
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'schedule' || steps.blog.outputs.changed == 'true'
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: github.event_name != 'schedule' || steps.blog.outputs.changed == 'true'
+      - uses: actions/cache/save@v6
+        if: steps.blog.outputs.changed == 'true'
+        with:
+          path: .saved/articles.json
+          key: blog-articles-${{ github.run_id }}-${{ github.run_attempt }}
