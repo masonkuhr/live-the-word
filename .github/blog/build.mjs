@@ -1,5 +1,7 @@
 // Builds /blog and /blog/{slug} from the HeyCatch API into a copy of the site, just before it goes live.
 // Articles are never saved in this repo. Run by .github/workflows/site.yml.
+// Nothing shows on the site until Mason approves it: approved.json lists, for each article, the fingerprints of the
+// exact versions he said yes to. A changed article waits again, and the last approved version stays up meanwhile.
 //   node build.mjs <site folder> <saved-articles.json>
 // HEYCATCH_API_KEY comes from the repo's Actions secrets. If HeyCatch can't be reached, the last good articles are used.
 import fs from "node:fs";
@@ -14,6 +16,11 @@ const KEY = (process.env.HEYCATCH_API_KEY || "").trim();
 const ORIGIN = "https://livethewordapp.com";
 const SITE_LANG = "en";
 const RTL = new Set(["ar", "he", "fa", "ur"]);
+
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const APPROVED = JSON.parse(fs.readFileSync(process.env.BLOG_APPROVED || path.join(HERE, "approved.json"), "utf8"));
+const fingerprint = (a) => createHash("sha256").update(JSON.stringify([a.slug, a.title, a.meta_description, a.language, a.content_html, a.jsonLd ?? {}])).digest("hex").slice(0, 16);
+const approved = (a) => Object.hasOwn(APPROVED, a.slug) && [].concat(APPROVED[a.slug]).includes(fingerprint(a));
 
 const warn = (m) => console.log(`::warning::${m}`);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -42,8 +49,8 @@ const goodSlug = (s) => typeof s === "string" && /^[\p{L}\p{N}][\p{L}\p{N}_-]*$/
 
 async function load() {
   let saved = [];
-  try { saved = JSON.parse(fs.readFileSync(SAVED, "utf8")); } catch {}
-  if (!KEY) { warn("HEYCATCH_API_KEY is not set, so the blog uses the last good articles."); return { articles: saved, ok: false }; }
+  try { saved = JSON.parse(fs.readFileSync(SAVED, "utf8")).filter(approved); } catch {}
+  if (!KEY) { warn("HEYCATCH_API_KEY is not set, so the blog uses the last good articles."); return { articles: saved, waiting: [], ok: false }; }
   try {
     const list = [];
     for (let offset = 0; ; offset += 50) {
@@ -53,6 +60,7 @@ async function load() {
       if (!page.articles.length || list.length >= Number(page.total)) break;
     }
     const articles = [];
+    const waiting = [];
     const seen = new Set();
     for (const item of list) {
       if (!goodSlug(item.slug)) { warn("Skipped an article with an unusable address."); continue; }
@@ -63,17 +71,20 @@ async function load() {
       try {
         const { article } = await get(`/articles/${encodeURIComponent(item.slug)}`);
         const { content_markdown, ...rest } = article;
-        articles.push({ ...item, ...rest, slug: item.slug });
+        const fresh = { ...item, ...rest, slug: item.slug };
+        if (approved(fresh)) { articles.push(fresh); continue; }
+        waiting.push(fresh);
+        if (old) articles.push(old);
       } catch (e) {
         if (e.status === 404) continue; // unpublished between the two calls
         warn(`${item.slug}: ${e.message}`);
         if (old) articles.push(old);
       }
     }
-    return { articles, ok: true };
+    return { articles, waiting, ok: true };
   } catch (e) {
     warn(`${e.message}. The blog uses the last good articles.`);
-    return { articles: saved, ok: false };
+    return { articles: saved, waiting: [], ok: false };
   }
 }
 
@@ -237,7 +248,7 @@ function linkFromMenus() {
   }
 }
 
-const { articles, ok } = await load();
+const { articles, waiting, ok } = await load();
 articles.sort((a, b) => String(b.published_at || b.published).localeCompare(String(a.published_at || a.published)));
 fs.rmSync(file("blog"), { recursive: true, force: true });
 write("blog/index.html", indexPage(articles));
@@ -254,3 +265,12 @@ const changed = ok && hash(before) !== hash(after);
 if (ok) { fs.mkdirSync(path.dirname(path.resolve(SAVED)), { recursive: true }); fs.writeFileSync(SAVED, after); }
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
 console.log(`${articles.length} article(s), ${changed ? "changed since last time" : "no change"}`);
+
+// Waiting articles are written to the run's log so they can be read and checked before Mason approves them.
+// Each line starts with "| " so nothing in an article can be mistaken for a GitHub command.
+for (const a of waiting) {
+  console.log(`WAITING ${a.slug} ${fingerprint(a)}`);
+  const text = JSON.stringify({ title: a.title, meta_description: a.meta_description, language: a.language, jsonLd: a.jsonLd, content_html: a.content_html }, null, 1);
+  console.log(text.replace(/\\n/g, "\n").split("\n").map((l) => `| ${l}`).join("\n"));
+}
+console.log(`::notice::Blog: ${articles.length} live, ${waiting.length} waiting for approval`);

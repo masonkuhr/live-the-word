@@ -23,7 +23,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/site"
           tar --exclude=./.git --exclude=./.github --exclude=./README.md -cf - . | tar -xf - -C "$RUNNER_TEMP/site"
           node .github/blog/build.mjs "$RUNNER_TEMP/site" "$RUNNER_TEMP/articles.json" | tee "$RUNNER_TEMP/log"
-          echo "::notice::$(tail -1 "$RUNNER_TEMP/log")"
+          echo "::notice::see log"
           if grep -q '::warning::' "$RUNNER_TEMP/log"; then exit 1; fi
           ls "$RUNNER_TEMP/site/blog"
           diff -rq . "$RUNNER_TEMP/site" -x .git -x .github -x README.md || true

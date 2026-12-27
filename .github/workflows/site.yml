@@ -46,12 +46,24 @@ jobs:
         env:
           HEYCATCH_API_KEY: ${{ secrets.HEYCATCH_API_KEY }}
         run: node .github/blog/build.mjs "$RUNNER_TEMP/site" .saved/articles.json
+      # Until Settings > Pages > Source is "GitHub Actions", this only builds and checks. It publishes nothing.
+      - name: Should this go live
+        id: go
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ steps.blog.outputs.changed }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          go=false
+          if [ "$type" != "workflow" ]; then echo "::notice::Pages source is '$type', so nothing was published."
+          elif [ "$GITHUB_EVENT_NAME" != "schedule" ] || [ "$CHANGED" = "true" ]; then go=true; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
       # Packed by hand so hidden files (.nojekyll, .well-known) are kept.
       - name: Pack
-        if: github.event_name != 'schedule' || steps.blog.outputs.changed == 'true'
+        if: steps.go.outputs.go == 'true'
         run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C "$RUNNER_TEMP/site" .
       - uses: actions/upload-artifact@v7
-        if: github.event_name != 'schedule' || steps.blog.outputs.changed == 'true'
+        if: steps.go.outputs.go == 'true'
         with:
           name: github-pages
           path: ${{ runner.temp }}/artifact.tar
@@ -59,9 +71,9 @@ jobs:
           if-no-files-found: error
       - uses: actions/deploy-pages@v5
         id: deploy
-        if: github.event_name != 'schedule' || steps.blog.outputs.changed == 'true'
+        if: steps.go.outputs.go == 'true'
       - uses: actions/cache/save@v6
-        if: steps.blog.outputs.changed == 'true'
+        if: steps.go.outputs.go == 'true' && steps.blog.outputs.changed == 'true'
         with:
           path: .saved/articles.json
           key: blog-articles-${{ github.run_id }}-${{ github.run_attempt }}
