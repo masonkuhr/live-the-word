@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /partner-setup
+
+Sitemap: https://livethewordapp.com/sitemap.xml

@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9DX676FBC4.com.godcreations.livetheword"],
+        "components": [{ "/": "/join/*", "comment": "Prayer group invites open the app" }]
+      }
+    ]
+  }
+}

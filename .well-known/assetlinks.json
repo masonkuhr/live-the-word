@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.godcreations.livetheword",
+      "sha256_cert_fingerprints": [
+        "C5:B1:BB:D5:54:9A:C9:2F:C4:DE:FD:44:67:B0:DA:A5:C0:C5:2A:91:8B:5A:B1:7F:36:AC:D9:17:E8:5F:D2:F9",
+        "41:22:88:EC:A2:25:E0:A3:F5:26:D4:BC:E0:1F:0C:79:5A:DF:4E:B6:33:CC:01:6A:B8:8F:C3:AA:92:BB:75:6E",
+        "42:F3:7B:00:6B:86:7A:4D:9F:5B:B6:3A:00:23:B9:DD:A5:16:B0:55:C1:BB:AC:72:45:FC:F8:EB:94:E6:96:48"
+      ]
+    }
+  }
+]
