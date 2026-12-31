@@ -1,58 +1,120 @@
 {
- "keep-small-group-accountable-daily": {
-  "from": "fb74d840764a39aa",
-  "note": "Mason Dec 30: HeyCatch can't edit a published article, so these fixes are applied here. If HeyCatch changes the article, these stop applying and it waits again.",
-  "replace": [
-   [
-    "The rhythm takes about five minutes a day per member,",
-    "The rhythm takes about two minutes to check in, five with a verse drill,"
-   ],
-   [
-    "<p>A flame icon or a broken chain turns time with God into a grade the moment it resets. That is why streak-driven design tends to produce guilt and then abandonment rather than a durable habit (<a href=\"https://tengrx.com/blog/daily-devotional-and-prayer-journal-app-without-streak-guilt\">source</a>). In a small group, a person noticing you is stronger than an app scoring you.",
-    "<p>A streak can help you show up, but when it becomes the point, a missed day starts to feel like a grade. In a small group, a person noticing you is stronger than a number counting you."
-   ],
-   [
-    "Habits that depend on one person's push are fragile; streak-style accountability is clumsy at restarting once it breaks (https://scripturedrops.com/en/blog/why-bible-apps-dont-stick). A rota bakes",
-    "Habits that depend on one person's push are fragile. A rota bakes"
-   ],
-   [
-    "Tools like <a href=\"https://livethewordapp.com/quiz/calling/\">Live the Word</a> support this with private prayer groups of 2 to 8, where attendance and chat keep the rota visible.",
-    "<a href=\"https://livethewordapp.com/get/\">Live the Word</a>'s private prayer groups of 2 to 8 help here: the group sees who showed up today, and chat keeps everyone in one place, so the week's facilitator can notice who has gone quiet."
-   ],
-   [
-    "because the verses are already laid out by season.",
-    "because the verses are already laid out by topic, like peace when anxiety hits or who God says you are."
-   ],
-   [
-    "Carry each other's burdens, and so fulfill the law of Christ (<a",
-    "&quot;Bear one another's burdens, and so fulfill the law of Christ&quot; (<a"
-   ],
-   [
-    "a flame icon that goes dark",
-    "a streak that resets with no grace"
-   ],
-   [
-    "Live the Word was built for this shape of group",
-    "<a href=\"https://livethewordapp.com/get/\">Live the Word</a> was built for this shape of group"
-   ]
-  ]
- },
- "family-devotions-that-actually-stick": {
-  "from": "f6d695d68bd490e8",
-  "note": "Mason Dec 30: link the app wherever it is named.",
-  "replace": [
-   [
-    "let your kids see you do it. Live the Word was built for exactly this",
-    "let your kids see you do it. <a href=\"https://livethewordapp.com/get/\">Live the Word</a> was built for exactly this"
-   ],
-   [
-    "notice when you skip. Live the Word includes this on the free",
-    "notice when you skip. <a href=\"https://livethewordapp.com/get/\">Live the Word</a> includes this on the free"
-   ],
-   [
-    "<p>Live the Word runs this exact pattern:",
-    "<p><a href=\"https://livethewordapp.com/get/\">Live the Word</a> runs this exact pattern:"
-   ]
-  ]
- }
+  "keep-small-group-accountable-daily": {
+    "from": "fb74d840764a39aa",
+    "note": "Mason Dec 30: HeyCatch can't edit a published article, so these fixes are applied here. If HeyCatch changes the article, these stop applying and it waits again.",
+    "replace": [
+      [
+        "The rhythm takes about five minutes a day per member,",
+        "The rhythm takes about two minutes to check in, five with a verse drill,"
+      ],
+      [
+        "<p>A flame icon or a broken chain turns time with God into a grade the moment it resets. That is why streak-driven design tends to produce guilt and then abandonment rather than a durable habit (<a href=\"https://tengrx.com/blog/daily-devotional-and-prayer-journal-app-without-streak-guilt\">source</a>). In a small group, a person noticing you is stronger than an app scoring you.",
+        "<p>A streak can help you show up, but when it becomes the point, a missed day starts to feel like a grade. In a small group, a person noticing you is stronger than a number counting you."
+      ],
+      [
+        "Habits that depend on one person's push are fragile; streak-style accountability is clumsy at restarting once it breaks (https://scripturedrops.com/en/blog/why-bible-apps-dont-stick). A rota bakes",
+        "Habits that depend on one person's push are fragile. A rota bakes"
+      ],
+      [
+        "Tools like <a href=\"https://livethewordapp.com/quiz/calling/\">Live the Word</a> support this with private prayer groups of 2 to 8, where attendance and chat keep the rota visible.",
+        "<a href=\"https://livethewordapp.com/get/\">Live the Word</a>'s private prayer groups of 2 to 8 help here: the group sees who showed up today, and chat keeps everyone in one place, so the week's facilitator can notice who has gone quiet."
+      ],
+      [
+        "because the verses are already laid out by season.",
+        "because the verses are already laid out by topic, like peace when anxiety hits or who God says you are."
+      ],
+      [
+        "Carry each other's burdens, and so fulfill the law of Christ (<a",
+        "&quot;Bear one another's burdens, and so fulfill the law of Christ&quot; (<a"
+      ],
+      [
+        "a flame icon that goes dark",
+        "a streak that resets with no grace"
+      ],
+      [
+        "Live the Word was built for this shape of group",
+        "<a href=\"https://livethewordapp.com/get/\">Live the Word</a> was built for this shape of group"
+      ]
+    ]
+  },
+  "family-devotions-that-actually-stick": {
+    "from": "f6d695d68bd490e8",
+    "note": "Mason Dec 30: link the app wherever it is named.",
+    "replace": [
+      [
+        "let your kids see you do it. Live the Word was built for exactly this",
+        "let your kids see you do it. <a href=\"https://livethewordapp.com/get/\">Live the Word</a> was built for exactly this"
+      ],
+      [
+        "notice when you skip. Live the Word includes this on the free",
+        "notice when you skip. <a href=\"https://livethewordapp.com/get/\">Live the Word</a> includes this on the free"
+      ],
+      [
+        "<p>Live the Word runs this exact pattern:",
+        "<p><a href=\"https://livethewordapp.com/get/\">Live the Word</a> runs this exact pattern:"
+      ]
+    ]
+  },
+  "memory-verses-about-christmas": {
+    "from": "09075dce397f1558",
+    "note": "Dec 31 (Mason: fix on the backend once it's out): Luke 2:11 x2, Isaiah 9:6, Micah 5:2, Luke 2:14, John 3:16, 1 John 4:10, Luke 2:10 made word for word WEB; outside blog link removed; every app mention linked to /get/.",
+    "replace": [
+      [
+        "&quot;For unto you is born this day in the city of David a Savior, who is Christ the Lord&quot; (Luke 2:11, WEB)",
+        "&quot;For there is born to you today, in David's city, a Savior, who is Christ the Lord&quot; (Luke 2:11, WEB)"
+      ],
+      [
+        "Luke 2:11: &quot;For unto you is born this day in the city of David a Savior, who is Christ the Lord&quot; (WEB)",
+        "Luke 2:11: &quot;For there is born to you today, in David's city, a Savior, who is Christ the Lord&quot; (WEB)"
+      ],
+      [
+        "&quot;Wonderful Counselor, Mighty God",
+        "&quot;Wonderful, Counselor, Mighty God"
+      ],
+      [
+        "Bethlehem Ephrathah... out of you will come forth to me one who is to be ruler in Israel.&quot;",
+        "Bethlehem Ephrathah, being small among the clans of Judah, out of you one will come out to me who is to be ruler in Israel&quot; (WEB)."
+      ],
+      [
+        "&quot;Glory to God in the highest, peace on earth to men with whom he is well pleased!&quot;",
+        "&quot;Glory to God in the highest, on earth peace, good will toward men.&quot;"
+      ],
+      [
+        "his only begotten Son, that whosoever believes",
+        "his only born Son, that whoever believes"
+      ],
+      [
+        "Herein is love",
+        "In this is love"
+      ],
+      [
+        "good news of great joy, which will be",
+        "good news of great joy which will be"
+      ],
+      [
+        " (<a href=\"https://johnchampion.dev/posts/daily-verses.html\">a look at why daily verse habits break down</a>)",
+        ""
+      ],
+      [
+        "stick past the season, Live the Word walks",
+        "stick past the season, <a href=\"https://livethewordapp.com/get/\">Live the Word</a> walks"
+      ],
+      [
+        "Live the Word handles this",
+        "<a href=\"https://livethewordapp.com/get/\">Live the Word</a> handles this"
+      ],
+      [
+        "<p>In Live the Word, the five-round",
+        "<p>In <a href=\"https://livethewordapp.com/get/\">Live the Word</a>, the five-round"
+      ],
+      [
+        "A tool like Live the Word supports",
+        "A tool like <a href=\"https://livethewordapp.com/get/\">Live the Word</a> supports"
+      ],
+      [
+        "Live the Word carries the full Bible",
+        "<a href=\"https://livethewordapp.com/get/\">Live the Word</a> carries the full Bible"
+      ]
+    ]
+  }
 }
