@@ -86,7 +86,10 @@ async function load() {
       try {
         const { article } = await get(`/articles/${encodeURIComponent(item.slug)}`);
         const { content_markdown, ...rest } = article;
-        const fresh = withEdits({ ...item, ...rest, slug: item.slug });
+        const raw = { ...item, ...rest, slug: item.slug };
+        console.log(`ARTICLE ${raw.slug} ${fingerprint(raw)}`); // HeyCatch's own version, for writing fixes in edits.json
+        console.log(`| ${JSON.stringify(raw.content_html || "")}`);
+        const fresh = withEdits(raw);
         if (approved(fresh)) { articles.push(fresh); continue; }
         waiting.push(fresh);
         if (old) articles.push(old);
@@ -201,11 +204,11 @@ const urlOf = (a) => `/blog/${encodeURIComponent(a.slug)}`;
 
 function withToc(html) {
   const items = [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
-    .filter(([, id]) => id !== "faq")
+    .filter(([, id]) => id !== "faq" && id !== "key-takeaways")
     .map(([, id, inner]) => `<li><a href="#${id}">${inner.replace(/<[^>]+>/g, "")}</a></li>`);
   if (!items.length) return html;
   const toc = `<nav class="toc" aria-label="In this article"><b>In this article</b><ul>${items.join("")}</ul></nav>`;
-  const takeaways = html.match(/^\s*<h2>\s*Key takeaways\s*<\/h2>\s*<ul>[\s\S]*?<\/ul>/i);
+  const takeaways = html.match(/^\s*<h2(?: id="key-takeaways")?>\s*Key takeaways\s*<\/h2>\s*<ul>[\s\S]*?<\/ul>/i);
   return takeaways ? takeaways[0] + toc + html.slice(takeaways[0].length) : toc + html;
 }
 
