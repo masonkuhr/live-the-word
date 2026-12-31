@@ -36,5 +36,23 @@
     "<a href=\"https://livethewordapp.com/get/\">Live the Word</a> was built for this shape of group"
    ]
   ]
+ },
+ "family-devotions-that-actually-stick": {
+  "from": "f6d695d68bd490e8",
+  "note": "Mason Dec 30: link the app wherever it is named.",
+  "replace": [
+   [
+    "let your kids see you do it. Live the Word was built for exactly this",
+    "let your kids see you do it. <a href=\"https://livethewordapp.com/get/\">Live the Word</a> was built for exactly this"
+   ],
+   [
+    "notice when you skip. Live the Word includes this on the free",
+    "notice when you skip. <a href=\"https://livethewordapp.com/get/\">Live the Word</a> includes this on the free"
+   ],
+   [
+    "<p>Live the Word runs this exact pattern:",
+    "<p><a href=\"https://livethewordapp.com/get/\">Live the Word</a> runs this exact pattern:"
+   ]
+  ]
  }
 }

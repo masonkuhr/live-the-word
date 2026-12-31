@@ -1,7 +1,6 @@
 // Builds /blog and /blog/{slug} from the HeyCatch API into a copy of the site, just before it goes live.
 // Articles are never saved in this repo. Run by .github/workflows/site.yml.
-// Nothing shows on the site until Mason approves it: approved.json lists, for each article, the fingerprints of the
-// exact versions he said yes to. A changed article waits again, and the last approved version stays up meanwhile.
+// Every article HeyCatch publishes goes live (Mason, Dec 30: the approval step was removed; fixes go in edits.json).
 //   node build.mjs <site folder> <saved-articles.json>
 // HEYCATCH_API_KEY comes from the repo's Actions secrets. If HeyCatch can't be reached, the last good articles are used.
 import fs from "node:fs";
@@ -35,7 +34,8 @@ function withEdits(a) {
   }
   return { ...a, content_html: html };
 }
-const approved = (a) => Object.hasOwn(APPROVED, a.slug) && [].concat(APPROVED[a.slug]).includes(fingerprint(a));
+// Mason, Dec 30: no approval step any more. Every article HeyCatch publishes goes live; fixes go in edits.json after.
+const approved = () => true;
 
 const warn = (m) => console.log(`::warning::${m}`);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -82,7 +82,7 @@ async function load() {
       if (seen.has(item.slug)) continue;
       seen.add(item.slug);
       const old = saved.find((a) => a.slug === item.slug);
-      if (old && item.updated_at && old.updated_at === item.updated_at) { articles.push(old); continue; }
+      if (old && item.updated_at && old.updated_at === item.updated_at && !EDITS[item.slug]) { articles.push(old); continue; }
       try {
         const { article } = await get(`/articles/${encodeURIComponent(item.slug)}`);
         const { content_markdown, ...rest } = article;
