@@ -1,0 +1,40 @@
+{
+ "keep-small-group-accountable-daily": {
+  "from": "fb74d840764a39aa",
+  "note": "Mason Dec 30: HeyCatch can't edit a published article, so these fixes are applied here. If HeyCatch changes the article, these stop applying and it waits again.",
+  "replace": [
+   [
+    "The rhythm takes about five minutes a day per member,",
+    "The rhythm takes about two minutes to check in, five with a verse drill,"
+   ],
+   [
+    "<p>A flame icon or a broken chain turns time with God into a grade the moment it resets. That is why streak-driven design tends to produce guilt and then abandonment rather than a durable habit (<a href=\"https://tengrx.com/blog/daily-devotional-and-prayer-journal-app-without-streak-guilt\">source</a>). In a small group, a person noticing you is stronger than an app scoring you.",
+    "<p>A streak can help you show up, but when it becomes the point, a missed day starts to feel like a grade. In a small group, a person noticing you is stronger than a number counting you."
+   ],
+   [
+    "Habits that depend on one person's push are fragile; streak-style accountability is clumsy at restarting once it breaks (https://scripturedrops.com/en/blog/why-bible-apps-dont-stick). A rota bakes",
+    "Habits that depend on one person's push are fragile. A rota bakes"
+   ],
+   [
+    "Tools like <a href=\"https://livethewordapp.com/quiz/calling/\">Live the Word</a> support this with private prayer groups of 2 to 8, where attendance and chat keep the rota visible.",
+    "<a href=\"https://livethewordapp.com/get/\">Live the Word</a>'s private prayer groups of 2 to 8 help here: the group sees who showed up today, and chat keeps everyone in one place, so the week's facilitator can notice who has gone quiet."
+   ],
+   [
+    "because the verses are already laid out by season.",
+    "because the verses are already laid out by topic, like peace when anxiety hits or who God says you are."
+   ],
+   [
+    "Carry each other's burdens, and so fulfill the law of Christ (<a",
+    "&quot;Bear one another's burdens, and so fulfill the law of Christ&quot; (<a"
+   ],
+   [
+    "a flame icon that goes dark",
+    "a streak that resets with no grace"
+   ],
+   [
+    "Live the Word was built for this shape of group",
+    "<a href=\"https://livethewordapp.com/get/\">Live the Word</a> was built for this shape of group"
+   ]
+  ]
+ }
+}

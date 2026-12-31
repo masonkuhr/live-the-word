@@ -20,6 +20,21 @@ const RTL = new Set(["ar", "he", "fa", "ur"]);
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const APPROVED = JSON.parse(fs.readFileSync(process.env.BLOG_APPROVED || path.join(HERE, "approved.json"), "utf8"));
 const fingerprint = (a) => createHash("sha256").update(JSON.stringify([a.slug, a.title, a.meta_description, a.language, a.content_html, a.jsonLd ?? {}])).digest("hex").slice(0, 16);
+// Fixes Claude applies here because HeyCatch can't edit an article once it is published (Mason, Dec 30).
+// Each entry names the exact HeyCatch version it was written for ("from"); if HeyCatch changes the article, the
+// fixes stop applying and the new version waits for approval like any other. All fixes must match, or none apply.
+let EDITS = {};
+try { EDITS = JSON.parse(fs.readFileSync(path.join(HERE, "edits.json"), "utf8")); } catch {}
+function withEdits(a) {
+  const e = EDITS[a.slug];
+  if (!e || e.from !== fingerprint(a)) return a;
+  let html = a.content_html || "";
+  for (const [from, to] of e.replace || []) {
+    if (html.split(from).length !== 2) { console.log(`::warning::${a.slug}: a fix no longer matches, so none were applied`); return a; }
+    html = html.replace(from, () => to);
+  }
+  return { ...a, content_html: html };
+}
 const approved = (a) => Object.hasOwn(APPROVED, a.slug) && [].concat(APPROVED[a.slug]).includes(fingerprint(a));
 
 const warn = (m) => console.log(`::warning::${m}`);
@@ -71,7 +86,7 @@ async function load() {
       try {
         const { article } = await get(`/articles/${encodeURIComponent(item.slug)}`);
         const { content_markdown, ...rest } = article;
-        const fresh = { ...item, ...rest, slug: item.slug };
+        const fresh = withEdits({ ...item, ...rest, slug: item.slug });
         if (approved(fresh)) { articles.push(fresh); continue; }
         waiting.push(fresh);
         if (old) articles.push(old);
