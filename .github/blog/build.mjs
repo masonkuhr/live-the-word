@@ -267,6 +267,17 @@ function linkFromMenus() {
 }
 
 const { articles, waiting, ok } = await load();
+// Articles Claude writes for Mason live in .github/blog/local/<slug>.json (Mason, Jan 2, 2027: HeyCatch can't take
+// pasted articles). They are added to the pages only: never to the saved HeyCatch copy, so they can't repeat.
+const heycatch = [...articles];
+for (const f of (fs.existsSync(path.join(HERE, "local")) ? fs.readdirSync(path.join(HERE, "local")) : []).filter((n) => n.endsWith(".json")).sort()) {
+  try {
+    const a = JSON.parse(fs.readFileSync(path.join(HERE, "local", f), "utf8"));
+    if (!goodSlug(a.slug) || !a.title || !a.content_html) { warn(`local/${f}: missing slug, title or content_html`); continue; }
+    if (articles.some((x) => x.slug === a.slug)) { warn(`local/${f}: HeyCatch already has ${a.slug}, so the local one was skipped`); continue; }
+    articles.push(a);
+  } catch (e) { warn(`local/${f}: ${e.message}`); }
+}
 articles.sort((a, b) => String(b.published_at || b.published).localeCompare(String(a.published_at || a.published)));
 fs.rmSync(file("blog"), { recursive: true, force: true });
 write("blog/index.html", indexPage(articles));
@@ -277,7 +288,7 @@ if (articles.length) linkFromMenus();
 
 let before = "";
 try { before = fs.readFileSync(SAVED, "utf8"); } catch {}
-const after = JSON.stringify(articles);
+const after = JSON.stringify(heycatch);
 const hash = (s) => createHash("sha256").update(s).digest("hex");
 const changed = ok && hash(before) !== hash(after);
 if (ok) { fs.mkdirSync(path.dirname(path.resolve(SAVED)), { recursive: true }); fs.writeFileSync(SAVED, after); }
