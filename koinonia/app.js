@@ -117,11 +117,13 @@ $("k-city").addEventListener("input", function () {
   err(""); var v = this.value.trim().toLowerCase();
   for (var i = 0; i < CITIES.length; i++) if (CITIES[i].n.toLowerCase() === v) { globe.fly(CITIES[i]); break; }
 });
+$("k-state").addEventListener("change", function () { err(""); });
 $("k-cross").addEventListener("input", function () { this.value = this.value.replace(/\n/g, " "); err(""); });
 $("k-back").onclick = function () { st.step--; err(""); show(); };
 $("k-f").addEventListener("submit", function (e) {
   e.preventDefault(); if (busy) return;
   if (st.step === 0 && !$("k-city").value.trim()) return err("Add your city so we know where to open next.");
+  if (st.step === 0 && !$("k-state").value) return err("Pick your state.");
   if (st.step === 1 && !st.build.length) return err("Pick at least one.");
   if (st.step === 2 && !st.want.length) return err("Pick at least one.");
   if (st.step === 3 && !$("k-cross").value.trim()) return err("Answer in one sentence.");
@@ -131,7 +133,7 @@ $("k-f").addEventListener("submit", function (e) {
   if (!/^\S+@\S+\.\S+$/.test(email)) return err("Check your email address.");
   if (!$("k-consent-wrap").hidden && !$("k-consent").checked) return err("Tick the box so we can email you when your city opens.");
   busy = true; $("k-go").textContent = "Joining…"; err("");
-  var body = { first_name: name, email: email, city: $("k-city").value.trim(), country: country, build: st.build, want: st.want, cross: $("k-cross").value.trim(),
+  var body = { first_name: name, email: email, city: $("k-city").value.trim(), state: $("k-state").value, country: country, build: st.build, want: st.want, cross: $("k-cross").value.trim(),
     online: $("k-online").checked, consent: $("k-consent").checked, invited_by: invitedBy, website: $("k-website").value, ms: Date.now() - started };
   fetch(SUPABASE_URL + "/functions/v1/koinonia-join", { method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) })
     .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || "That didn't save. Please try again in a moment."); return j; }); })
